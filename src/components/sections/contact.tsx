@@ -13,29 +13,29 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "hello@frankneba.com",
-    href: "mailto:hello@frankneba.com",
+    value: "ngwafranklin29@gmail.com",
+    href: "mailto:ngwafranklin29@gmail.com",
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "+237 XXX XXX XXX",
-    href: "tel:+237XXXXXXXXX",
+    value: "+237 677482442",
+    href: "tel:+237677482442",
   },
   {
     icon: MapPin,
     label: "Location",
-    value: "Buea, Cameroon",
+    value: "Bamenda, Cameroon",
     href: "#",
   },
 ]
 
 const socialLinks = [
-  { name: "Facebook", href: "#", icon: Facebook, color: "hover:text-blue-600" },
-  { name: "Twitter", href: "#", icon: Twitter, color: "hover:text-blue-400" },
+  { name: "Facebook", href: "https://web.facebook.com/profile.php?id=61578949468944", icon: Facebook, color: "hover:text-blue-600" },
+  { name: "X", href: "#", icon: Twitter, color: "hover:text-blue-400" },
   { name: "Instagram", href: "#", icon: Instagram, color: "hover:text-pink-600" },
-  { name: "LinkedIn", href: "#", icon: Linkedin, color: "hover:text-blue-700" },
-  { name: "WhatsApp", href: "#", icon: MessageCircle, color: "hover:text-green-600" },
+  { name: "LinkedIn", href: "https://linkedin.com/in/ngwafrank/", icon: Linkedin, color: "hover:text-blue-700" },
+  { name: "WhatsApp", href: "https://wa.me/237677482442", icon: MessageCircle, color: "hover:text-green-600" },
 ]
 
 export function Contact() {

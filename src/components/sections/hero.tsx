@@ -38,7 +38,7 @@ export function Hero() {
                 transition={{ delay: 0.3, duration: 0.6 }}
                 className="text-5xl lg:text-7xl font-bold"
               >
-                <span className="gradient-text">Frank Neba</span>
+                <span className="gradient-text">Ngwa Frank</span>
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -67,10 +67,12 @@ export function Hero() {
               transition={{ delay: 0.6, duration: 0.6 }}
               className="flex flex-col sm:flex-row gap-4"
             >
+              <a href="/documents/cv/ngwafrankcv.pdf" download="Ngwa_Frank_CV.pdf">
               <Button size="lg" className="group">
                 Download CV
                 <Download className="ml-2 h-4 w-4 group-hover:animate-bounce" />
               </Button>
+              </a>
               <Button size="lg" variant="outline" asChild>
                 <a href="#contact">Get In Touch</a>
               </Button>
@@ -87,7 +89,7 @@ export function Hero() {
             <div className="relative w-80 h-80 mx-auto lg:w-96 lg:h-96">
               <div className="absolute inset-0 bg-gradient-to-r from-primary to-emerald-400 rounded-full blur-2xl opacity-30 animate-pulse-slow" />
               <Image
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
+                src="/images/me.png"
                 alt="Frank Neba"
                 fill
                 className="rounded-full object-cover border-4 border-primary/20 hover-lift"

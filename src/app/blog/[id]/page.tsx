@@ -59,9 +59,9 @@ src/
 
 Next.js 14 comes with several built-in optimizations:
 
-1. **Automatic Code Splitting**: Only load the JavaScript needed for each page
-2. **Image Optimization**: Built-in image optimization with the Image component
-3. **Font Optimization**: Automatic font optimization with next/font
+1. Automatic Code Splitting: Only load the JavaScript needed for each page
+2. Image Optimization: Built-in image optimization with the Image component
+3. Font Optimization: Automatic font optimization with next/font
 
 ## Conclusion
 
@@ -107,9 +107,9 @@ const model = tf.sequential({
 
 ## Practical Applications
 
-1. **Image Classification**: Identify objects in user-uploaded images
-2. **Text Analysis**: Sentiment analysis and content moderation
-3. **Recommendation Systems**: Personalized content suggestions
+1. Image Classification: Identify objects in user-uploaded images
+2. Text Analysis: Sentiment analysis and content moderation
+3. Recommendation Systems: Personalized content suggestions
 
 ## Conclusion
 
@@ -162,6 +162,200 @@ Consider your team's expertise, project requirements, and long-term maintenance 
       tags: ["Mobile", "React Native", "Flutter", "Cross-platform"],
       published: true,
     },
+    {
+    id: "4",
+    title: "Advancements in AI: How Generative Models are Changing the World",
+    excerpt: "Explore the latest breakthroughs in generative AI, from text-to-image models to NLP innovations reshaping industries.",
+    content: `
+# Advancements in AI: How Generative Models are Changing the World
+
+Generative AI is transforming the tech landscape, from creating realistic images to writing coherent text and code. In this article, we explore the key advancements and practical applications of generative AI.
+
+## What is Generative AI?
+
+Generative AI refers to models that can generate new content, whether text, images, audio, or code, based on training data. Examples include GPT, DALL·E, and Stable Diffusion.
+
+### Popular Generative Models
+
+- GPT-4: Advanced natural language generation.
+- DALL·E 3: Text-to-image synthesis.
+- Stable Diffusion: Open-source image generation.
+
+## Applications
+
+1. Content Creation
+   - Automatically generate marketing copy, blog posts, or social media content.
+2. Art and Design
+   - AI-assisted graphic design, concept art, and illustration.
+3. Code Generation
+   - Generate code snippets or entire programs based on prompts.
+4. Healthcare and Science
+   - Drug discovery simulations and scientific data modeling.
+
+## Implementing Generative AI
+
+You can use APIs to integrate generative AI into your apps. For example, with OpenAI's API:
+
+\`\`\`javascript
+import OpenAI from "openai";
+
+const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+const response = await client.chat.completions.create({
+  model: "gpt-4",
+  messages: [{ role: "user", content: "Write a short story about AI in healthcare." }],
+});
+
+console.log(response.choices[0].message.content);
+\`\`\`
+
+## Ethical Considerations
+
+- Bias in AI-generated content
+- Copyright and ownership of AI outputs
+- Responsible usage and transparency
+
+## Conclusion
+
+Generative AI is no longer futuristic—it is reshaping industries, enabling new creative possibilities, and providing developers with powerful tools to innovate.
+    `,
+    image: "https://images.unsplash.com/photo-1612831455546-1e2b5f8c0d88?w=600&h=400&fit=crop",
+    createdAt: new Date("2024-01-12"),
+    readTime: "12 min read",
+    tags: ["AI/ML", "Generative AI", "Deep Learning"],
+    published: true,
+  },
+  {
+    id: "5",
+    title: "Modern Software Development Practices for Scalable Applications",
+    excerpt: "A comprehensive guide to modern software development methodologies for building scalable applications.",
+    content: `
+# Modern Software Development Practices for Scalable Applications
+
+Scalable applications require not only strong code but also disciplined development practices. This guide covers methodologies and strategies to ensure your software can grow reliably.
+
+## Agile and Scrum
+
+Agile development emphasizes iterative progress, collaboration, and adaptability.
+
+### Key Practices
+
+- Daily Stand-ups: Team syncs to discuss progress and blockers.
+- Sprint Planning: Plan work in manageable time-boxed intervals.
+- Retrospectives: Reflect on what went well and areas for improvement.
+
+## DevOps and CI/CD
+
+Continuous Integration and Continuous Deployment (CI/CD) help automate testing and delivery.
+
+\`\`\`yaml
+# Example GitHub Actions workflow for CI/CD
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install dependencies
+        run: npm install
+      - name: Run tests
+        run: npm test
+\`\`\`
+
+### Benefits
+
+- Faster deployment cycles
+- Reduced integration issues
+- Greater confidence in production releases
+
+## Microservices Architecture
+
+Breaking applications into modular services allows better scalability and maintainability.
+
+### Advantages
+
+- Independent deployment of services
+- Easier scaling of high-demand components
+- Improved fault isolation
+
+## Best Practices
+
+1. Write clean, maintainable code
+2. Include automated tests
+3. Use monitoring and logging
+4. Document architecture and APIs
+
+## Conclusion
+
+Following modern software development practices ensures that your applications are robust, maintainable, and ready to scale as your user base grows.
+    `,
+    image: "https://images.unsplash.com/photo-1581090700227-2bff75f0f7f1?w=600&h=400&fit=crop",
+    createdAt: new Date("2024-01-08"),
+    readTime: "12 min read",
+    tags: ["Software Development", "Agile", "DevOps", "Microservices"],
+    published: true,
+  },
+  {
+    id: "6",
+    title: "Crafting the Perfect CV: Tips for Developers",
+    excerpt: "Learn how to create a compelling CV as a developer, highlighting your projects, skills, and experiences.",
+    content: `
+# Crafting the Perfect CV: Tips for Developers
+
+A strong CV is crucial for landing your dream job in tech. This guide provides actionable tips to make your CV stand out.
+
+## Key Sections of a Developer CV
+
+1. Personal Information
+   - Name, contact info, LinkedIn/GitHub links
+2. Summary
+   - Brief statement of skills, experience, and goals
+3. Technical Skills
+   - Programming languages, frameworks, tools
+4. Projects
+   - Include 3-5 key projects with descriptions and technologies
+5. Work Experience
+   - Highlight relevant roles, responsibilities, and achievements
+6. Education
+   - Degrees, certifications, relevant coursework
+
+## Tips for an Effective CV
+
+- Keep it concise (1-2 pages)
+- Use clear headings and bullet points
+- Tailor CV for each job
+- Quantify achievements where possible (e.g., improved performance by 30%)
+
+## Example Project Entry
+
+\`\`\`markdown
+### Real-time Chat Application
+- Built with React, Next.js, and Socket.io
+- Implemented authentication and real-time messaging
+- Achieved 100+ concurrent users without performance issues
+\`\`\`
+
+## Common Mistakes to Avoid
+
+- Including irrelevant personal info
+- Typos and grammatical errors
+- Overloading with too much detail
+
+## Conclusion
+
+A well-crafted CV effectively showcases your skills and experiences, helping you secure interviews and your next opportunity in the tech industry.
+    `,
+    image: "https://images.unsplash.com/photo-1581091012184-5c1c3d23030d?w=600&h=400&fit=crop",
+    createdAt: new Date("2024-01-03"),
+    readTime: "10 min read",
+    tags: ["Career", "CV Writing", "Developers", "Job Search"],
+    published: true,
+  }
   ]
 
   return blogs.find(blog => blog.id === id)

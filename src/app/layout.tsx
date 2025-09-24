@@ -5,7 +5,40 @@ import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { Toaster } from '@/components/ui/toaster'
 
-const inter = Inter({ subsets: ['latin'] })
+import localFont from "next/font/local";
+
+const inter = localFont({
+  src: [
+    {
+      path: "../../public/fonts/Inter/Inter-VariableFont_opsz,wght.ttf",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/Inter/Inter-Italic-VariableFont_opsz,wght.ttf",
+      style: "italic",
+    },
+  ],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+// export const metadata = {
+//   title: "Portfolio",
+//   description: "Ngwa Frank's portfolio",
+// };
+
+// export default function RootLayout({ children }: { children: React.ReactNode }) {
+//   return (
+//     <html lang="en" className={`${inter.variable}`}>
+//       <body className="font-sans">{children}</body>
+//     </html>
+//   );
+// }
+
+// const inter = Inter({ 
+//   subsets: ['latin'],
+//   display: 'swap',
+// })
 
 export const metadata: Metadata = {
   title: 'Frank Neba - Full Stack Developer & AI Engineer',
@@ -48,7 +81,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={inter.className}>
+      <body className={`${inter.variable}`}>
         <Header />
         <main>{children}</main>
         <Footer />

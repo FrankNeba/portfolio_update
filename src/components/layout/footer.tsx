@@ -3,11 +3,11 @@ import { Facebook, Instagram, Linkedin, MessageCircle, Twitter } from "lucide-re
 
 export function Footer() {
   const socialLinks = [
-    { name: "Facebook", href: "#", icon: Facebook },
+    { name: "Facebook", href: "https://web.facebook.com/profile.php?id=61578949468944", icon: Facebook },
     { name: "Twitter", href: "#", icon: Twitter },
     { name: "Instagram", href: "#", icon: Instagram },
-    { name: "LinkedIn", href: "#", icon: Linkedin },
-    { name: "WhatsApp", href: "#", icon: MessageCircle },
+    { name: "LinkedIn", href: "https://linkedin.com/in/ngwafrank/", icon: Linkedin },
+    { name: "WhatsApp", href: "https://wa.me/237677482442", icon: MessageCircle },
   ]
 
   return (
@@ -17,7 +17,7 @@ export function Footer() {
           {/* Brand */}
           <div className="col-span-1 md:col-span-2">
             <Link href="/" className="text-2xl font-bold gradient-text">
-              Frank Neba
+              Ngwa Frank Neba
             </Link>
             <p className="mt-4 text-muted-foreground max-w-md">
               Full Stack Developer & AI Engineer passionate about creating innovative 
@@ -61,7 +61,7 @@ export function Footer() {
 
         <div className="border-t border-border mt-8 pt-8 text-center">
           <p className="text-muted-foreground">
-            © {new Date().getFullYear()} Frank Neba. All rights reserved.
+            © {new Date().getFullYear()} Ngwa Frank. All rights reserved.
           </p>
         </div>
       </div>
