@@ -1,0 +1,77 @@
+[
+  {
+    "category": "Backend & APIs",
+    "items": [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "FastAPI",
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "SimpleJWT",
+      "Celery"
+    ]
+  },
+  {
+    "category": "Frontend & Mobile",
+    "items": [
+      "React",
+      "Next.js",
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "Bootstrap",
+      "PWAs"
+    ]
+  },
+  {
+    "category": "AI & Machine Learning",
+    "items": [
+      "PyTorch",
+      "TensorFlow",
+      "LangChain",
+      "RAG Pipelines",
+      "LLMs & Ollama",
+      "NLP",
+      "Computer Vision"
+    ]
+  },
+  {
+    "category": "Data & Messaging",
+    "items": [
+      "PostgreSQL",
+      "MySQL",
+      "Redis",
+      "Debezium",
+      "Apache Kafka",
+      "Azure Event Hubs",
+      "Azure AI Search"
+    ]
+  },
+  {
+    "category": "DevOps & Linux",
+    "items": [
+      "Ubuntu Linux",
+      "Docker",
+      "VPS Administration",
+      "Nginx",
+      "Cron Jobs",
+      "Background Services",
+      "Storage Buckets",
+      "Database Backups"
+    ]
+  },
+  {
+    "category": "Hardware & Teaching",
+    "items": [
+      "VHDL (Quartus)",
+      "Arduino & Proteus",
+      "Technical Writing",
+      "System Architecture",
+      "CS & Math Instruction"
+    ]
+  }
+]

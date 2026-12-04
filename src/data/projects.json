@@ -1,0 +1,130 @@
+[
+  {
+    "slug": "nebcode",
+    "name": "Nebcode",
+    "category": "Products",
+    "role": "Founder & Full Stack Developer",
+    "period": "2025 - Present",
+    "status": "Live",
+    "summary": "An educational platform for Cameroon GCE Advanced Level Computer Science and ICT students, bringing C programming and MySQL practice to smartphones.",
+    "description": "Many Advanced Level Computer Science students lack access to computers outside school labs, creating a gap for practical Paper 3 exams. Nebcode solves this by delivering structured Computer Science lessons, Number Systems courses, interactive MySQL query practice, and an in-browser C programming runner accessible from mobile devices. The platform has crossed 100+ student registrations, includes a school ambassador and referral system, and is accompanied by the Nebcode Practical Handbook (First Edition, 2026) for A-Level Computer Science.",
+    "highlights": [
+      "Built mobile-accessible C programming execution and MySQL query practice",
+      "Authored the Nebcode Practical Handbook (First Edition, 2026) for A-Level Computer Science",
+      "Reached 100+ student registrations with a school ambassador and referral system"
+    ],
+    "tech": ["Next.js", "Django", "TypeScript", "PostgreSQL", "Tailwind CSS"],
+    "featured": true,
+    "links": {
+      "live": "https://nebcode.ngwafrank.com"
+    }
+  },
+  {
+    "slug": "kash-marketplace",
+    "name": "KASH Marketplace",
+    "category": "Products",
+    "role": "Co-founder & CEO (DIGETECH)",
+    "period": "2025 - Present",
+    "status": "Active",
+    "summary": "A peer-to-peer mobile marketplace under DIGETECH with native MTN and Orange Mobile Money payments, delivery confirmation, and an AI WhatsApp store assistant.",
+    "description": "KASH connects buyers and sellers with built-in trust mechanisms: identity verification, delivery confirmation, controlled seller withdrawals, refund protection for undelivered orders, and secret-code bargaining. Payments integrate natively with MTN and Orange Mobile Money without WebViews. I also designed an AI-powered WhatsApp store assistant using GPT-4o mini and local Qwen3-4B via Ollama so merchants can manage products directly from WhatsApp.",
+    "highlights": [
+      "Built mobile and web clients with React Native (Expo SDK 54) and Next.js",
+      "Engineered Django 5.2.6 + DRF backend with SimpleJWT and PostgreSQL",
+      "Integrated native Mobile Money flows, escrow-style withdrawals, and WhatsApp AI tooling"
+    ],
+    "tech": ["React Native", "Expo", "Django", "Django REST Framework", "PostgreSQL", "Next.js", "Ollama"],
+    "featured": true,
+    "links": {
+      "live": "https://kash.digetech.org"
+    }
+  },
+  {
+    "slug": "toxicity-sentinel",
+    "name": "Toxicity Sentinel",
+    "category": "AI & ML",
+    "role": "ML Engineer (SEED Inc)",
+    "period": "2025",
+    "status": "Completed",
+    "summary": "A hate-speech and toxicity detection system built with a Jigsaw RoBERTa transformer model, achieving a 0.7956 micro F1 score.",
+    "description": "Developed as my final machine learning internship project at SEED Inc. Toxicity Sentinel classifies multi-label toxic and hate-speech content using a fine-tuned Jigsaw RoBERTa model, paired with evaluation pipelines for reliable moderation workflows.",
+    "highlights": [
+      "Trained and evaluated a Jigsaw RoBERTa model reaching 0.7956 micro F1",
+      "Built end-to-end preprocessing, multi-label classification, and evaluation scripts"
+    ],
+    "tech": ["Python", "PyTorch", "RoBERTa", "NLP", "Machine Learning"],
+    "featured": true,
+    "links": {}
+  },
+  {
+    "slug": "deligon",
+    "name": "Deligon",
+    "category": "Team & Client Work",
+    "role": "Frontend Web & Mobile App Developer",
+    "period": "2025 - Present",
+    "status": "Active",
+    "summary": "Web and mobile application engineering at Deligon, building responsive user interfaces and cross-platform mobile experiences.",
+    "description": "At Deligon, I work as a Frontend Web and Mobile App Developer contributing to the platform's web and mobile applications, implementing core user flows, API integrations, and responsive interfaces.",
+    "highlights": [
+      "Build and maintain web and mobile features across the Deligon platform",
+      "Integrate backend APIs and ensure smooth cross-platform performance",
+      "Collaborate with the engineering team on UI consistency and delivery"
+    ],
+    "tech": ["React", "Next.js", "React Native", "TypeScript", "Tailwind CSS"],
+    "featured": false,
+    "links": {}
+  },
+  {
+    "slug": "mentoraura",
+    "name": "Mentoraura",
+    "category": "Team & Client Work",
+    "role": "Lead Engineer",
+    "period": "2025 - Present",
+    "status": "Active",
+    "summary": "A mentorship platform where I serve as Lead Engineer, directing the system architecture and end-to-end platform development.",
+    "description": "At Mentoraura, I serve as Lead Engineer, leading the architecture and development of the platform across backend, frontend, and database layers while coordinating a multi-engineer team.",
+    "highlights": [
+      "Lead the system architecture and development across backend, frontend, and database layers",
+      "Coordinate engineering workflows and GitHub milestones for a 3-engineer team",
+      "Designed modular APIs, authentication flows, and scalable data models"
+    ],
+    "tech": ["Express.js", "PostgreSQL", "Next.js", "TypeScript", "JWT"],
+    "featured": false,
+    "links": {}
+  },
+  {
+    "slug": "dreamforge",
+    "name": "Dreamforge",
+    "category": "Products",
+    "role": "Backend & Full Stack Developer",
+    "period": "2025",
+    "status": "Completed",
+    "summary": "A Django web application backed by PostgreSQL with a customized Jazzmin administration interface.",
+    "description": "Dreamforge is a Django and PostgreSQL platform engineered for clean data management and operational visibility through a customized Django Jazzmin admin dashboard.",
+    "highlights": [
+      "Built core application models, views, and admin workflows in Django",
+      "Configured PostgreSQL storage and customized Jazzmin admin tooling"
+    ],
+    "tech": ["Django", "Python", "PostgreSQL", "Jazzmin"],
+    "featured": false,
+    "links": {}
+  },
+  {
+    "slug": "traffic-light-controller",
+    "name": "Four-Way Traffic Light Controller",
+    "category": "Systems & Hardware",
+    "role": "Computer Engineering Student",
+    "period": "2025",
+    "status": "Hardware",
+    "summary": "A finite state machine (FSM) traffic controller for a four-way junction in Bamenda, implemented in both VHDL (Quartus) and Arduino Uno R3 (Proteus).",
+    "description": "Designed a five-state traffic control system managing North-South green (30s) and yellow (5s), East-West green (30s) and yellow (5s), and an all-red pedestrian crossing phase (10s). Implemented and simulated in VHDL using Quartus as well as on Arduino Uno R3 in Proteus with multiplexed 7-segment countdown displays and BC547 transistor drivers.",
+    "highlights": [
+      "Modeled a 5-state FSM covering NS, EW, and all-red pedestrian crossing phases",
+      "Implemented digital logic in VHDL (Quartus) and microcontroller firmware on Arduino Uno R3",
+      "Debugged 7-segment display multiplexing and BC547 transistor switching in Proteus"
+    ],
+    "tech": ["VHDL", "Quartus", "Arduino", "Proteus", "Digital Logic"],
+    "featured": false,
+    "links": {}
+  }
+]

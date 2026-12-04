@@ -1,0 +1,75 @@
+{
+  "name": "Ngwa Frank Neba",
+  "shortName": "Ngwa Frank",
+  "initials": "NF",
+  "role": "Full Stack Developer & AI Engineer",
+  "headline": "Backend-first Full Stack Developer & AI Engineer.",
+  "roles": [
+    "Full Stack Developer",
+    "Backend Engineer",
+    "AI & ML Engineer",
+    "Computer Engineering Student",
+    "Founder & Tech Mentor"
+  ],
+  "location": "Bamenda, Cameroon",
+  "email": "ngwafranklin29@gmail.com",
+  "tagline": "I build practical web, mobile, and AI systems for education, commerce, and engineering teams.",
+  "summary": "I am a Computer Engineering student at NAHPI, University of Bamenda (2023 to 2027) and a Full Stack Developer with over 4 years of experience. My primary strength is backend engineering with Django and Python, paired with Next.js, React Native, applied AI, and Linux infrastructure.",
+  "longBio": [
+    "I study Computer Engineering at the National Higher Polytechnic Institute (NAHPI), University of Bamenda, where I focus on both software systems and hardware fundamentals. Outside class, I build production software and lead technical work across startups and client projects.",
+    "My core strength is backend architecture with Django, Django REST Framework, PostgreSQL, Redis, and Celery. On the frontend and mobile side, I ship with Next.js, React, React Native, and Expo. I also build applied AI systems using PyTorch, TensorFlow, LangChain, RAG pipelines, and local language models.",
+    "I care about solving real problems around me. I am the founder of Nebcode, founder of DIGETECH, and co-founder and CEO of KASH Marketplace. Since 2024, I have also taught Computer Science at PCHS Bamenda and authored the Nebcode Practical Handbook (First Edition, 2026), a practical guide for Advanced Level Computer Science. Alongside engineering, I serve as Backend Lead for GDG on Campus at the University of Bamenda and mentor upcoming developers at SEED Inc."
+  ],
+  "education": {
+    "degree": "BEng in Computer Engineering",
+    "institution": "National Higher Polytechnic Institute (NAHPI), University of Bamenda",
+    "period": "2023 - 2027 (Expected)",
+    "location": "Bamenda, Cameroon",
+    "focus": "Software engineering, backend systems, applied AI, DevOps, and digital hardware design."
+  },
+  "community": [
+    {
+      "role": "Backend Lead",
+      "org": "GDG on Campus, University of Bamenda",
+      "description": "Coordinate backend engineering sessions, bootcamps, and practical developer training for students."
+    },
+    {
+      "role": "Mobile & Backend Mentor",
+      "org": "SEED Inc",
+      "description": "Guide upcoming developers through API design, mobile app architecture, and production engineering habits."
+    },
+    {
+      "role": "Author & Educator",
+      "org": "PCHS Bamenda & Nebcode",
+      "description": "Computer Science Teacher at PCHS Bamenda since 2024, author of the Nebcode Practical Handbook (First Edition, 2026) for A-Level Computer Science, and former GCE Mathematics teacher (95%+ pass rate)."
+    }
+  ],
+  "availability": "Open to backend, full-stack, and AI engineering roles",
+  "yearsOfExperience": 4,
+  "stats": [
+    { "value": "4+", "label": "Years building software" },
+    { "value": "30+", "label": "Client websites shipped" },
+    { "value": "100+", "label": "Students on Nebcode" },
+    { "value": "2027", "label": "BEng graduation (NAHPI)" }
+  ],
+  "focusAreas": [
+    {
+      "title": "Backend & APIs",
+      "description": "Django, Django REST Framework, FastAPI, Node.js, PostgreSQL, Redis, and Celery for reliable, scalable services."
+    },
+    {
+      "title": "Web & Mobile Apps",
+      "description": "Next.js, React, TypeScript, and React Native (Expo) applications built for speed on everyday devices."
+    },
+    {
+      "title": "AI & Machine Learning",
+      "description": "Applied NLP, RAG pipelines, LangChain, PyTorch, TensorFlow, and local LLMs integrated into real workflows."
+    },
+    {
+      "title": "DevOps & Systems",
+      "description": "Ubuntu Linux, Docker, VPS management, Nginx, database backups, background services, and server automation."
+    }
+  ],
+  "resumeUrl": "/resume/ngwa-frank-resume.pdf",
+  "siteUrl": "https://ngwafrank.com"
+}

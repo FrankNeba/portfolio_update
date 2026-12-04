@@ -1,0 +1,187 @@
+[
+  {
+    "id": "zilotech",
+    "role": "Full Stack Developer",
+    "org": "ZiloTech",
+    "period": "2023 - Present",
+    "type": "Engineering",
+    "current": true,
+    "summary": "Build and maintain full-stack web applications with Django, contributing to over 30 customer websites and upgrading the main ZiloTech platform.",
+    "highlights": [
+      "Contributed to 30+ customer websites across varied business requirements",
+      "Upgraded the ZiloTech company website for better structure and performance",
+      "Built reliable Django backends, database models, and responsive frontends"
+    ]
+  },
+  {
+    "id": "nexura",
+    "role": "Full Stack Developer",
+    "org": "Nexura",
+    "period": "2025 - Present",
+    "type": "Engineering",
+    "current": true,
+    "summary": "Develop end-to-end web features across backend APIs and modern frontend interfaces.",
+    "highlights": [
+      "Deliver full-stack product features from database design to user interface",
+      "Collaborate with product and engineering teammates on system architecture"
+    ]
+  },
+  {
+    "id": "deligon",
+    "role": "Frontend Web & Mobile App Developer",
+    "org": "Deligon",
+    "period": "2025 - Present",
+    "type": "Engineering",
+    "current": true,
+    "summary": "Work as a Frontend Web and Mobile App Developer building responsive web interfaces and cross-platform mobile features.",
+    "highlights": [
+      "Develop web and mobile application interfaces with React, Next.js, and React Native",
+      "Integrate backend APIs and collaborate with the product team on feature delivery"
+    ]
+  },
+  {
+    "id": "mentoraura",
+    "role": "Lead Engineer",
+    "org": "Mentoraura",
+    "period": "2025 - Present",
+    "type": "Leadership",
+    "current": true,
+    "summary": "Lead the architecture and development of the Mentoraura platform across backend, frontend, and database systems.",
+    "highlights": [
+      "Direct system architecture, API design, and database modeling",
+      "Coordinate engineering tasks and milestones across a multi-engineer team"
+    ]
+  },
+  {
+    "id": "nebcode",
+    "role": "Founder & Full Stack Developer",
+    "org": "Nebcode",
+    "period": "2025 - Present",
+    "type": "Product",
+    "current": true,
+    "summary": "Founder of Nebcode, an educational platform helping Cameroon GCE Advanced Level Computer Science and ICT students practice coding from their smartphones.",
+    "highlights": [
+      "Reached 100+ student registrations with mobile-friendly C programming and MySQL practice",
+      "Authored the Nebcode Practical Handbook (First Edition, 2026), a guide for A-Level Computer Science",
+      "Designed and implemented a school ambassador programme with referral tracking"
+    ]
+  },
+  {
+    "id": "kash-marketplace",
+    "role": "Co-founder & CEO",
+    "org": "KASH Marketplace",
+    "period": "2025 - Present",
+    "type": "Product",
+    "current": true,
+    "summary": "Co-founder and CEO of KASH Marketplace, a peer-to-peer mobile marketplace with native MTN and Orange Mobile Money payments and delivery-confirmed payouts.",
+    "highlights": [
+      "Lead product vision, business operations, and technical architecture across mobile, web, and Django APIs",
+      "Designed buyer protection, controlled seller withdrawals, and AI-assisted merchant tools"
+    ]
+  },
+  {
+    "id": "digetech",
+    "role": "Founder",
+    "org": "DIGETECH",
+    "period": "2025 - Present",
+    "type": "Product",
+    "current": true,
+    "summary": "Founder of DIGETECH, the parent technology company behind KASH Marketplace and upcoming SaaS products tailored to local commerce and business workflows.",
+    "highlights": [
+      "Direct product strategy, partnerships, and engineering standards across DIGETECH products",
+      "Design sustainable SaaS pricing, Mobile Money billing, and AI-assisted merchant tools"
+    ]
+  },
+  {
+    "id": "pchs-bamenda",
+    "role": "Computer Science Teacher",
+    "org": "PCHS Bamenda",
+    "period": "2024 - Present",
+    "type": "Teaching",
+    "current": true,
+    "summary": "Teach Advanced Level Computer Science at PCHS Bamenda, bridging classroom theory with hands-on programming and practical exam preparation.",
+    "highlights": [
+      "Teach Computer Science fundamentals, algorithms, databases, and C programming",
+      "Authored the Nebcode Practical Handbook (First Edition, 2026) to guide A-Level Computer Science students"
+    ]
+  },
+  {
+    "id": "gdg-uba",
+    "role": "Backend Lead",
+    "org": "GDG on Campus, University of Bamenda",
+    "period": "2025 - Present",
+    "type": "Community",
+    "current": true,
+    "summary": "Lead backend engineering workshops, developer bootcamps, and beginner-friendly technical training at NAHPI and UBa.",
+    "highlights": [
+      "Organize hands-on backend training sessions and community tech events",
+      "Support new students entering software engineering around Bamenda"
+    ]
+  },
+  {
+    "id": "seedinc-mentor",
+    "role": "Mobile App & Backend Mentor",
+    "org": "SEED Inc",
+    "period": "2025 - Present",
+    "type": "Mentorship",
+    "current": true,
+    "summary": "Mentor upcoming engineers on mobile app development, API design, and backend architecture.",
+    "highlights": [
+      "Designed structured year-by-year mobile development learning plans",
+      "Review mentee codebases for clean architecture, security, and maintainability"
+    ]
+  },
+  {
+    "id": "zigex",
+    "role": "Backend Engineer",
+    "org": "Zigex",
+    "period": "2024 - 2025",
+    "type": "Collaboration",
+    "current": false,
+    "summary": "Collaborated as a Backend Engineer building and maintaining core APIs, database schemas, and server-side workflows.",
+    "highlights": [
+      "Designed and implemented RESTful APIs consumed by web and mobile clients",
+      "Optimized database queries, authentication flows, and backend reliability",
+      "Worked closely with frontend engineers to ship consistent API contracts"
+    ]
+  },
+  {
+    "id": "seedinc-ml",
+    "role": "Machine Learning Intern",
+    "org": "SEED Inc",
+    "period": "Aug 2025 - Oct 2025",
+    "type": "Internship",
+    "current": false,
+    "summary": "Built applied machine learning models, a React Native and FastAPI RAG application, and a hate-speech detection system.",
+    "highlights": [
+      "Contributed to a React Native and FastAPI Retrieval-Augmented Generation (RAG) app",
+      "Built Toxicity Sentinel, a hate-speech detection system using Jigsaw RoBERTa (0.7956 micro F1)"
+    ]
+  },
+  {
+    "id": "traitztech",
+    "role": "Backend Intern",
+    "org": "Traitz Tech",
+    "period": "Aug 2024 - Oct 2024",
+    "type": "Internship",
+    "current": false,
+    "summary": "Worked on a Django-based social media project, building backend endpoints and data models.",
+    "highlights": [
+      "Implemented REST API features and database models in Django",
+      "Practiced Git workflows, code reviews, and production backend conventions"
+    ]
+  },
+  {
+    "id": "loveworld",
+    "role": "Mathematics Teacher",
+    "org": "Love World School, Bamenda",
+    "period": "2021 - 2023",
+    "type": "Teaching",
+    "current": false,
+    "summary": "Taught secondary and high school Mathematics, preparing students for national GCE examinations.",
+    "highlights": [
+      "Achieved a 100% GCE Mathematics pass rate in 2022",
+      "Maintained at least a 95% GCE pass rate since 2021"
+    ]
+  }
+]

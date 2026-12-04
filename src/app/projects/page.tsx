@@ -1,11 +1,50 @@
-import { Metadata } from 'next'
-import { ProjectsPage } from './projects-page'
+import type { Metadata } from "next";
+import ProjectsFilter from "@/components/ProjectsFilter";
+import Reveal from "@/components/Reveal";
+import projects from "@/data/projects.json";
+import { SITE, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: 'Projects - Frank Neba',
-  description: 'Explore my portfolio of web applications, mobile apps, and AI projects. See the technologies and solutions I\'ve built.',
-}
+  title: "Projects",
+  description:
+    "Software products, team engineering work, AI systems, and hardware projects by Ngwa Frank Neba, including Nebcode, KASH Marketplace, Deligon, Mentoraura, and Toxicity Sentinel.",
+  alternates: { canonical: absoluteUrl("/projects/") },
+  openGraph: {
+    type: "website",
+    url: absoluteUrl("/projects/"),
+    title: `Projects | ${SITE.name}`,
+    description:
+      "Software products, AI systems, and hardware projects by Ngwa Frank Neba.",
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: `Projects | ${SITE.name}` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Projects | ${SITE.name}`,
+    description:
+      "Software products, AI systems, and hardware projects by Ngwa Frank Neba.",
+    images: [SITE.ogImage],
+  },
+};
 
-export default function Projects() {
-  return <ProjectsPage />
+export default function ProjectsPage() {
+  return (
+    <div className="w-full px-5 py-16 sm:px-8 sm:py-20 lg:px-12 xl:px-16">
+      <Reveal>
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-wider text-accent">
+            Portfolio / Projects
+          </p>
+          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            Projects
+          </h1>
+          <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
+            Founded products, client platforms, machine learning systems, and computer engineering
+            hardware builds.
+          </p>
+        </div>
+      </Reveal>
+
+      <ProjectsFilter projects={projects} />
+    </div>
+  );
 }

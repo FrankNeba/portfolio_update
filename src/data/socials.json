@@ -1,0 +1,32 @@
+[
+  {
+    "name": "GitHub",
+    "icon": "github",
+    "url": "https://github.com/ngwafrank",
+    "handle": "@ngwafrank"
+  },
+  {
+    "name": "LinkedIn",
+    "icon": "linkedin",
+    "url": "https://www.linkedin.com/in/ngwa-frank-a88747298/",
+    "handle": "Ngwa Frank"
+  },
+  {
+    "name": "X",
+    "icon": "twitter",
+    "url": "https://x.com/ngwafrank",
+    "handle": "@ngwafrank"
+  },
+  {
+    "name": "Facebook",
+    "icon": "facebook",
+    "url": "https://facebook.com/ngwafrank",
+    "handle": "Ngwa Frank"
+  },
+  {
+    "name": "Email",
+    "icon": "mail",
+    "url": "mailto:ngwafranklin29@gmail.com",
+    "handle": "ngwafranklin29@gmail.com"
+  }
+]
