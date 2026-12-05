@@ -1,5 +1,45 @@
 [
   {
+    "id": "nebcode",
+    "role": "Founder & Full Stack Developer",
+    "org": "Nebcode",
+    "period": "2026 - Present",
+    "type": "Product",
+    "current": true,
+    "summary": "Founder of Nebcode, an educational platform helping Cameroon GCE Advanced Level Computer Science and ICT students practice coding from their smartphones.",
+    "highlights": [
+      "Reached 300+ student registrations with mobile-friendly C programming and MySQL practice",
+      "Authored the Nebcode Practical Handbook (First Edition, 2026), a guide for A-Level Computer Science",
+      "Designed and implemented a school ambassador programme with referral tracking"
+    ]
+  },
+  {
+    "id": "kash-marketplace",
+    "role": "Co-founder & CEO",
+    "org": "KASH Marketplace",
+    "period": "2025 - Present",
+    "type": "Product",
+    "current": true,
+    "summary": "Co-founder and CEO of KASH Marketplace, a peer-to-peer mobile marketplace with native MTN and Orange Mobile Money payments and delivery-confirmed payouts.",
+    "highlights": [
+      "Lead product vision, business operations, and technical architecture across mobile, web, and Django APIs",
+      "Designed buyer protection, controlled seller withdrawals, and AI-assisted merchant tools"
+    ]
+  },
+   {
+    "id": "Deligon",
+    "role": "Frontend Web & Mobile App Developer",
+    "org": "Deligon",
+    "period": "2025 - Present",
+    "type": "Engineering",
+    "current": true,
+    "summary": "Work as a Frontend Web and Mobile App Developer building responsive web interfaces and cross-platform mobile features.",
+    "highlights": [
+      "Develop web and mobile application interfaces with React, Next.js, and React Native",
+      "Integrate backend APIs and collaborate with the product team on feature delivery"
+    ]
+  },
+  {
     "id": "zilotech",
     "role": "Full Stack Developer",
     "org": "ZiloTech",
@@ -26,19 +66,7 @@
       "Collaborate with product and engineering teammates on system architecture"
     ]
   },
-  {
-    "id": "Deligon",
-    "role": "Frontend Web & Mobile App Developer",
-    "org": "Deligon",
-    "period": "2025 - Present",
-    "type": "Engineering",
-    "current": true,
-    "summary": "Work as a Frontend Web and Mobile App Developer building responsive web interfaces and cross-platform mobile features.",
-    "highlights": [
-      "Develop web and mobile application interfaces with React, Next.js, and React Native",
-      "Integrate backend APIs and collaborate with the product team on feature delivery"
-    ]
-  },
+ 
   {
     "id": "mentoraura",
     "role": "Lead Engineer",
@@ -52,39 +80,14 @@
       "Coordinate engineering tasks and milestones across a multi-engineer team"
     ]
   },
-  {
-    "id": "nebcode",
-    "role": "Founder & Full Stack Developer",
-    "org": "Nebcode",
-    "period": "2026 - Present",
-    "type": "Product",
-    "current": true,
-    "summary": "Founder of Nebcode, an educational platform helping Cameroon GCE Advanced Level Computer Science and ICT students practice coding from their smartphones.",
-    "highlights": [
-      "Reached 100+ student registrations with mobile-friendly C programming and MySQL practice",
-      "Authored the Nebcode Practical Handbook (First Edition, 2026), a guide for A-Level Computer Science",
-      "Designed and implemented a school ambassador programme with referral tracking"
-    ]
-  },
-  {
-    "id": "kash-marketplace",
-    "role": "Co-founder & CEO",
-    "org": "KASH Marketplace",
-    "period": "2025 - Present",
-    "type": "Product",
-    "current": true,
-    "summary": "Co-founder and CEO of KASH Marketplace, a peer-to-peer mobile marketplace with native MTN and Orange Mobile Money payments and delivery-confirmed payouts.",
-    "highlights": [
-      "Lead product vision, business operations, and technical architecture across mobile, web, and Django APIs",
-      "Designed buyer protection, controlled seller withdrawals, and AI-assisted merchant tools"
-    ]
-  },
+  
+  
   {
     "id": "digetech",
     "role": "Founder",
     "org": "DIGETECH",
-    "period": "2025 - Present",
-    "type": "Product",
+    "period": "2025",
+    "type": "Startup",
     "current": true,
     "summary": "Founder of DIGETECH, the parent technology company behind KASH Marketplace and upcoming SaaS products tailored to local commerce and business workflows.",
     "highlights": [
