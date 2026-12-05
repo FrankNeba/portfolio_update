@@ -3,7 +3,7 @@
     "id": "zilotech",
     "role": "Full Stack Developer",
     "org": "ZiloTech",
-    "period": "2023 - Present",
+    "period": "2023 - 2026",
     "type": "Engineering",
     "current": true,
     "summary": "Build and maintain full-stack web applications with Django, contributing to over 30 customer websites and upgrading the main ZiloTech platform.",
@@ -17,7 +17,7 @@
     "id": "nexura",
     "role": "Full Stack Developer",
     "org": "Nexura",
-    "period": "2025 - Present",
+    "period": "2025 - 2026",
     "type": "Engineering",
     "current": true,
     "summary": "Develop end-to-end web features across backend APIs and modern frontend interfaces.",
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "id": "deligon",
+    "id": "Deligon",
     "role": "Frontend Web & Mobile App Developer",
     "org": "Deligon",
     "period": "2025 - Present",
@@ -43,7 +43,7 @@
     "id": "mentoraura",
     "role": "Lead Engineer",
     "org": "Mentoraura",
-    "period": "2025 - Present",
+    "period": "2026",
     "type": "Leadership",
     "current": true,
     "summary": "Lead the architecture and development of the Mentoraura platform across backend, frontend, and database systems.",
@@ -56,7 +56,7 @@
     "id": "nebcode",
     "role": "Founder & Full Stack Developer",
     "org": "Nebcode",
-    "period": "2025 - Present",
+    "period": "2026 - Present",
     "type": "Product",
     "current": true,
     "summary": "Founder of Nebcode, an educational platform helping Cameroon GCE Advanced Level Computer Science and ICT students practice coding from their smartphones.",
@@ -109,7 +109,7 @@
     "id": "gdg-uba",
     "role": "Backend Lead",
     "org": "GDG on Campus, University of Bamenda",
-    "period": "2025 - Present",
+    "period": "2025 - 2026",
     "type": "Community",
     "current": true,
     "summary": "Lead backend engineering workshops, developer bootcamps, and beginner-friendly technical training at NAHPI and UBa.",
@@ -135,7 +135,7 @@
     "id": "zigex",
     "role": "Backend Engineer",
     "org": "Zigex",
-    "period": "2024 - 2025",
+    "period": "2025 - Present",
     "type": "Collaboration",
     "current": false,
     "summary": "Collaborated as a Backend Engineer building and maintaining core APIs, database schemas, and server-side workflows.",
@@ -169,19 +169,6 @@
     "highlights": [
       "Implemented REST API features and database models in Django",
       "Practiced Git workflows, code reviews, and production backend conventions"
-    ]
-  },
-  {
-    "id": "loveworld",
-    "role": "Mathematics Teacher",
-    "org": "Love World School, Bamenda",
-    "period": "2021 - 2023",
-    "type": "Teaching",
-    "current": false,
-    "summary": "Taught secondary and high school Mathematics, preparing students for national GCE examinations.",
-    "highlights": [
-      "Achieved a 100% GCE Mathematics pass rate in 2022",
-      "Maintained at least a 95% GCE pass rate since 2021"
     ]
   }
 ]
