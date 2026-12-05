@@ -40,23 +40,6 @@
     }
   },
   {
-    "slug": "toxicity-sentinel",
-    "name": "Toxicity Sentinel",
-    "category": "AI & ML",
-    "role": "ML Engineer (SEED Inc)",
-    "period": "2025",
-    "status": "Completed",
-    "summary": "A hate-speech and toxicity detection system built with a Jigsaw RoBERTa transformer model, achieving a 0.7956 micro F1 score.",
-    "description": "Developed as my final machine learning internship project at SEED Inc. Toxicity Sentinel classifies multi-label toxic and hate-speech content using a fine-tuned Jigsaw RoBERTa model, paired with evaluation pipelines for reliable moderation workflows.",
-    "highlights": [
-      "Trained and evaluated a Jigsaw RoBERTa model reaching 0.7956 micro F1",
-      "Built end-to-end preprocessing, multi-label classification, and evaluation scripts"
-    ],
-    "tech": ["Python", "PyTorch", "RoBERTa", "NLP", "Machine Learning"],
-    "featured": true,
-    "links": {}
-  },
-  {
     "slug": "deligon",
     "name": "Deligon",
     "category": "Team & Client Work",
@@ -72,7 +55,7 @@
     ],
     "tech": ["React", "Next.js", "React Native", "TypeScript", "Tailwind CSS"],
     "featured": false,
-    "links": {}
+    "links": {"live": "https://deligon.com"}
   },
   {
     "slug": "mentoraura",
@@ -90,7 +73,24 @@
     ],
     "tech": ["Express.js", "PostgreSQL", "Next.js", "TypeScript", "JWT"],
     "featured": false,
-    "links": {}
+    "links": {"live": "https://mentoraura.com"}
+  },
+  {
+    "slug": "Finera-website",
+    "name": "Finera website",
+    "category": "Web development",
+    "role": "Frontend Developver",
+    "period": "2026",
+    "status": "Completed",
+    "summary": "A website for a personal financial assistant brand, Finera",
+    "description": "A website for Finera which is a personal financial assistant in Cameroon",
+    "highlights": [
+      "Designed and developed the website to suite the clients requirements",
+      "Implemented good SEO on the platform to make it top ranked in less than 2 months"
+    ],
+    "tech": ["Next.js", "Tailwind CSS"],
+    "featured": true,
+    "links": {"live": "https://fineracm.com"}
   },
   {
     "slug": "dreamforge",
@@ -125,6 +125,23 @@
     ],
     "tech": ["VHDL", "Quartus", "Arduino", "Proteus", "Digital Logic"],
     "featured": false,
+    "links": {}
+  },
+  {
+    "slug": "toxicity-sentinel",
+    "name": "Toxicity Sentinel",
+    "category": "AI & ML",
+    "role": "ML Engineer (SEED Inc)",
+    "period": "2025",
+    "status": "Completed",
+    "summary": "A hate-speech and toxicity detection system built with a Jigsaw RoBERTa transformer model, achieving a 0.7956 micro F1 score.",
+    "description": "Developed as my final machine learning internship project at SEED Inc. Toxicity Sentinel classifies multi-label toxic and hate-speech content using a fine-tuned Jigsaw RoBERTa model, paired with evaluation pipelines for reliable moderation workflows.",
+    "highlights": [
+      "Trained and evaluated a Jigsaw RoBERTa model reaching 0.7956 micro F1",
+      "Built end-to-end preprocessing, multi-label classification, and evaluation scripts"
+    ],
+    "tech": ["Python", "PyTorch", "RoBERTa", "NLP", "Machine Learning"],
+    "featured": true,
     "links": {}
   }
 ]
