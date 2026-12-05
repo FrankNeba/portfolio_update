@@ -1,16 +1,9 @@
 import Link from "next/link";
-import { ArrowUpRight, MapPin, GraduationCap, Terminal } from "lucide-react";
+import { ArrowUpRight, MapPin, GraduationCap } from "lucide-react";
 import profile from "@/data/profile.json";
 import Reveal from "./Reveal";
-
-const SPEC_ROWS = [
-  { label: "Primary Stack", value: "Django · Python · DRF · PostgreSQL" },
-  { label: "Web & Mobile", value: "Next.js · React · React Native · Expo" },
-  { label: "AI & Search", value: "PyTorch · RAG · LangChain · Ollama" },
-  { label: "Infrastructure", value: "Ubuntu Linux · Docker · Redis · Nginx" },
-  { label: "Ventures", value: "Founder @ Nebcode & DIGETECH · CEO @ KASH" },
-  { label: "Leadership", value: "Backend Lead @ GDG UBa · CS Teacher @ PCHS" },
-];
+import CountUp from "./CountUp";
+import SpecCard from "./SpecCard";
 
 export default function Hero() {
   return (
@@ -24,7 +17,10 @@ export default function Hero() {
           <Reveal>
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent-soft px-3.5 py-1.5 text-xs font-medium text-accent">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-65" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                </span>
                 {profile.availability}
               </div>
 
@@ -53,14 +49,18 @@ export default function Hero() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/projects/"
-                  className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90"
+                  className="group inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-accent-ink transition-all hover:-translate-y-0.5 hover:opacity-95"
                 >
                   View projects
-                  <ArrowUpRight size={15} strokeWidth={2} />
+                  <ArrowUpRight
+                    size={15}
+                    strokeWidth={2}
+                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
                 </Link>
                 <Link
                   href="/contact/"
-                  className="inline-flex items-center gap-2 rounded-md border border-border bg-paper-raised px-5 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex items-center gap-2 rounded-md border border-border bg-paper-raised px-5 py-3 text-sm font-medium transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
                 >
                   Get in touch
                 </Link>
@@ -79,7 +79,7 @@ export default function Hero() {
                   <div key={stat.label}>
                     <dt className="sr-only">{stat.label}</dt>
                     <dd className="font-mono text-2xl font-semibold tracking-tight sm:text-3xl">
-                      {stat.value}
+                      <CountUp value={stat.value} />
                     </dd>
                     <dd className="mt-1 text-xs leading-snug text-ink-soft">{stat.label}</dd>
                   </div>
@@ -88,40 +88,7 @@ export default function Hero() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.12}>
-            <aside
-              aria-label="Engineering profile summary"
-              className="rounded-xl border border-border bg-paper-raised shadow-sm"
-            >
-              <div className="flex items-center justify-between border-b border-border bg-paper-subtle/60 px-5 py-3.5">
-                <div className="flex items-center gap-2 font-mono text-xs text-ink-soft">
-                  <Terminal size={14} className="text-accent" />
-                  <span>engineer.spec.json</span>
-                </div>
-                <span className="rounded border border-border bg-paper-raised px-2 py-0.5 font-mono text-[11px] text-ink-soft">
-                  BEng &apos;27
-                </span>
-              </div>
-
-              <div className="divide-y divide-border px-5">
-                {SPEC_ROWS.map((row) => (
-                  <div key={row.label} className="py-3.5">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-ink-soft">
-                      {row.label}
-                    </p>
-                    <p className="mt-1 text-sm font-medium text-ink">{row.value}</p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex items-center justify-between border-t border-border bg-paper-subtle/40 px-5 py-3 font-mono text-xs text-ink-soft">
-                <span>Ubuntu · Python 3.10 · Node 20</span>
-                <Link href="/contact/" className="text-accent hover:underline">
-                  collaborate &rarr;
-                </Link>
-              </div>
-            </aside>
-          </Reveal>
+          <SpecCard />
         </div>
       </div>
     </section>

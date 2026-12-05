@@ -1,3 +1,7 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+
 type ExperienceItem = {
   id: string;
   role: string;
@@ -10,16 +14,34 @@ type ExperienceItem = {
 };
 
 export default function ExperienceTimeline({ items }: { items: ExperienceItem[] }) {
+  const prefersReduced = useReducedMotion();
+
   return (
     <ol className="relative border-l border-border pl-7 sm:pl-8">
-      {items.map((item) => (
-        <li key={item.id} className="mb-10 last:mb-0">
-          <span
-            className={`absolute -left-[6.5px] mt-1.5 h-3 w-3 rounded-full border-2 ${
-              item.current ? "border-accent bg-accent" : "border-border bg-paper"
-            }`}
-          />
-          <div className="rounded-xl border border-border bg-paper-raised p-5 sm:p-6">
+      {items.map((item, i) => (
+        <motion.li
+          key={item.id}
+          initial={prefersReduced ? false : { opacity: 0, x: -12 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{
+            duration: 0.42,
+            delay: Math.min(i, 4) * 0.05,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="mb-10 last:mb-0"
+        >
+          <span className="absolute -left-[6.5px] mt-1.5 flex h-3 w-3 items-center justify-center">
+            {item.current && (
+              <span className="absolute inline-flex h-4 w-4 animate-ping rounded-full bg-accent opacity-35" />
+            )}
+            <span
+              className={`relative h-3 w-3 rounded-full border-2 ${
+                item.current ? "border-accent bg-accent" : "border-border bg-paper"
+              }`}
+            />
+          </span>
+          <div className="rounded-xl border border-border bg-paper-raised p-5 transition-colors hover:border-accent/40 sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h3 className="font-display text-lg font-semibold tracking-tight">
                 {item.role} <span className="font-normal text-ink-soft">&middot; {item.org}</span>
@@ -51,7 +73,7 @@ export default function ExperienceTimeline({ items }: { items: ExperienceItem[] 
               ))}
             </ul>
           </div>
-        </li>
+        </motion.li>
       ))}
     </ol>
   );

@@ -1,3 +1,6 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 export type Project = {
@@ -22,12 +25,22 @@ export default function ProjectCard({
   project: Project;
   expanded?: boolean;
 }) {
+  const prefersReduced = useReducedMotion();
   const { name, category, role, period, status, summary, description, highlights, tech, links } =
     project;
   const isLive = status.toLowerCase() === "live";
 
   return (
-    <article className="group flex h-full flex-col justify-between rounded-xl border border-border bg-paper-raised p-6 transition-colors hover:border-accent/55">
+    <motion.article
+      whileHover={prefersReduced ? undefined : { y: -4 }}
+      transition={{ type: "spring", stiffness: 320, damping: 26 }}
+      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-border bg-paper-raised p-6 transition-colors hover:border-accent/55"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100"
+      />
+
       <div>
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -89,7 +102,11 @@ export default function ProjectCard({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 hover:underline"
               >
-                Visit <ArrowUpRight size={13} />
+                Visit
+                <ArrowUpRight
+                  size={13}
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
               </a>
             )}
             {links?.github && (
@@ -99,12 +116,16 @@ export default function ProjectCard({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 hover:underline"
               >
-                Code <ArrowUpRight size={13} />
+                Code
+                <ArrowUpRight
+                  size={13}
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
               </a>
             )}
           </div>
         )}
       </div>
-    </article>
+    </motion.article>
   );
 }

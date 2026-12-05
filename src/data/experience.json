@@ -3,7 +3,7 @@
     "id": "nebcode",
     "role": "Founder & Full Stack Developer",
     "org": "Nebcode",
-    "period": "2026 - Present",
+    "period": "2026 - Present ",
     "type": "Product",
     "current": true,
     "summary": "Founder of Nebcode, an educational platform helping Cameroon GCE Advanced Level Computer Science and ICT students practice coding from their smartphones.",
@@ -19,7 +19,7 @@
     "org": "KASH Marketplace",
     "period": "2025 - Present",
     "type": "Product",
-    "current": true,
+    "current": false,
     "summary": "Co-founder and CEO of KASH Marketplace, a peer-to-peer mobile marketplace with native MTN and Orange Mobile Money payments and delivery-confirmed payouts.",
     "highlights": [
       "Lead product vision, business operations, and technical architecture across mobile, web, and Django APIs",
@@ -32,7 +32,7 @@
     "org": "Deligon",
     "period": "2025 - Present",
     "type": "Engineering",
-    "current": true,
+    "current": false,
     "summary": "Work as a Frontend Web and Mobile App Developer building responsive web interfaces and cross-platform mobile features.",
     "highlights": [
       "Develop web and mobile application interfaces with React, Next.js, and React Native",
@@ -45,7 +45,7 @@
     "org": "ZiloTech",
     "period": "2023 - 2026",
     "type": "Engineering",
-    "current": true,
+    "current": false,
     "summary": "Build and maintain full-stack web applications with Django, contributing to over 30 customer websites and upgrading the main ZiloTech platform.",
     "highlights": [
       "Contributed to 30+ customer websites across varied business requirements",
@@ -59,7 +59,7 @@
     "org": "Nexura",
     "period": "2025 - 2026",
     "type": "Engineering",
-    "current": true,
+    "current": false,
     "summary": "Develop end-to-end web features across backend APIs and modern frontend interfaces.",
     "highlights": [
       "Deliver full-stack product features from database design to user interface",
@@ -73,7 +73,7 @@
     "org": "Mentoraura",
     "period": "2026",
     "type": "Leadership",
-    "current": true,
+    "current": false,
     "summary": "Lead the architecture and development of the Mentoraura platform across backend, frontend, and database systems.",
     "highlights": [
       "Direct system architecture, API design, and database modeling",
@@ -88,7 +88,7 @@
     "org": "DIGETECH",
     "period": "2025",
     "type": "Startup",
-    "current": true,
+    "current": false,
     "summary": "Founder of DIGETECH, the parent technology company behind KASH Marketplace and upcoming SaaS products tailored to local commerce and business workflows.",
     "highlights": [
       "Direct product strategy, partnerships, and engineering standards across DIGETECH products",
@@ -101,7 +101,7 @@
     "org": "PCHS Bamenda",
     "period": "2024 - Present",
     "type": "Teaching",
-    "current": true,
+    "current": false,
     "summary": "Teach Advanced Level Computer Science at PCHS Bamenda, bridging classroom theory with hands-on programming and practical exam preparation.",
     "highlights": [
       "Teach Computer Science fundamentals, algorithms, databases, and C programming",
@@ -114,7 +114,7 @@
     "org": "GDG on Campus, University of Bamenda",
     "period": "2025 - 2026",
     "type": "Community",
-    "current": true,
+    "current": false,
     "summary": "Lead backend engineering workshops, developer bootcamps, and beginner-friendly technical training at NAHPI and UBa.",
     "highlights": [
       "Organize hands-on backend training sessions and community tech events",
@@ -127,7 +127,7 @@
     "org": "SEED Inc",
     "period": "2025 - Present",
     "type": "Mentorship",
-    "current": true,
+    "current": false,
     "summary": "Mentor upcoming engineers on mobile app development, API design, and backend architecture.",
     "highlights": [
       "Designed structured year-by-year mobile development learning plans",

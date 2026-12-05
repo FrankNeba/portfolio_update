@@ -12,6 +12,7 @@ import ThemeProvider from "@/components/ThemeProvider";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ChatbotWidget from "@/components/ChatbotWidget";
+import ScrollProgress from "@/components/ScrollProgress";
 import { SITE } from "@/lib/site";
 import profile from "@/data/profile.json";
 import socials from "@/data/socials.json";
@@ -148,6 +149,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <ScrollProgress />
           <Nav />
           <main className="flex-1">{children}</main>
           <Footer />
