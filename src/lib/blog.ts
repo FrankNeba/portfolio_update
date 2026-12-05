@@ -13,13 +13,31 @@ export type BlogPost = {
   body: string;
 };
 
-export type BlogPostMeta = Omit<BlogPost, "body"> & { readingMinutes: number };
+export type BlogPostMeta = Omit<BlogPost, "body"> & {
+  readingMinutes: number;
+  previewText: string;
+};
 
 const POSTS_DIR = path.join(process.cwd(), "src", "data", "blog-posts");
 
 function wordsToMinutes(text: string): number {
   const words = text.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
+}
+
+function extractPreview(body: string, maxLen = 175): string {
+  const plain = body
+    .replace(/^#+\s+/gm, "")
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[*_~>-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (plain.length <= maxLen) return plain;
+  const sliced = plain.slice(0, maxLen).replace(/\s+\S*$/, "");
+  return `${sliced}...`;
 }
 
 function loadAllPosts(): BlogPost[] {
@@ -42,6 +60,7 @@ export function getAllPostsMeta(): BlogPostMeta[] {
   return getAll().map(({ body, ...meta }) => ({
     ...meta,
     readingMinutes: wordsToMinutes(body),
+    previewText: extractPreview(body),
   }));
 }
 

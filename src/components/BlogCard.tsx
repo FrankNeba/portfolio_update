@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import profile from "@/data/profile.json";
 
-type Meta = {
+export type BlogCardMeta = {
   slug: string;
   title: string;
   excerpt: string;
@@ -10,6 +11,7 @@ type Meta = {
   coverImage?: string;
   coverAlt?: string;
   readingMinutes: number;
+  previewText?: string;
 };
 
 function formatDate(iso: string) {
@@ -20,22 +22,35 @@ function formatDate(iso: string) {
   });
 }
 
-export default function BlogCard({ post }: { post: Meta }) {
+export default function BlogCard({ post }: { post: BlogCardMeta }) {
   return (
     <Link
       href={`/blog/${post.slug}/`}
       className="group flex h-full flex-col justify-between rounded-xl border border-border bg-paper-raised p-6 transition-colors hover:border-accent/55"
     >
       <div>
-        {post.coverImage && (
-          <div className="mb-4 overflow-hidden rounded-lg border border-border">
+        {post.coverImage ? (
+          <div className="mb-5 overflow-hidden rounded-lg border border-border">
             <img
               src={post.coverImage}
               alt={post.coverAlt || post.title}
               className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             />
           </div>
+        ) : (
+          <div className="relative mb-5 flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-lg border border-border bg-paper-subtle/60">
+            <div
+              aria-hidden="true"
+              className="bg-grid-subtle pointer-events-none absolute inset-0 opacity-60"
+            />
+            <div className="relative flex items-center gap-3">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-accent/45 bg-paper-raised font-display text-lg font-bold tracking-tight text-accent shadow-sm transition-transform duration-300 group-hover:scale-105">
+                {profile.initials}
+              </span>
+            </div>
+          </div>
         )}
+
         <div className="flex items-center gap-2 font-mono text-xs text-ink-soft">
           <time dateTime={post.date}>{formatDate(post.date)}</time>
           <span>&middot;</span>
@@ -44,7 +59,9 @@ export default function BlogCard({ post }: { post: Meta }) {
         <h3 className="mt-3 font-display text-lg font-semibold leading-snug tracking-tight group-hover:text-accent">
           {post.title}
         </h3>
-        <p className="mt-3 text-sm leading-relaxed text-ink-soft">{post.excerpt}</p>
+        <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+          {post.previewText || post.excerpt}
+        </p>
       </div>
 
       <div className="mt-6 flex items-center justify-between border-t border-border pt-4">

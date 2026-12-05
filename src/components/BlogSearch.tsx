@@ -3,19 +3,10 @@
 import { useMemo, useState } from "react";
 import Fuse from "fuse.js";
 import { Search } from "lucide-react";
-import BlogCard from "./BlogCard";
+import BlogCard, { type BlogCardMeta } from "./BlogCard";
 import Reveal from "./Reveal";
 
-type Meta = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  tags: string[];
-  readingMinutes: number;
-};
-
-export default function BlogSearch({ posts }: { posts: Meta[] }) {
+export default function BlogSearch({ posts }: { posts: BlogCardMeta[] }) {
   const [query, setQuery] = useState("");
   const [activeTag, setActiveTag] = useState<string | null>(null);
 
