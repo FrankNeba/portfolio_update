@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import MarkdownContent from "@/components/MarkdownContent";
+import ShareButton from "@/components/ShareButton";
 import { getAllSlugs, getPostBySlug } from "@/lib/blog";
 import { SITE, absoluteUrl } from "@/lib/site";
 
@@ -10,13 +11,18 @@ export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const post = getPostBySlug(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
   if (!post) return {};
+
+  const ogImage = post.coverImage
+    ? absoluteUrl(post.coverImage)
+    : absoluteUrl(`/og/blog/${post.slug}.png`);
 
   return {
     title: post.title,
@@ -26,16 +32,27 @@ export function generateMetadata({
       type: "article",
       title: post.title,
       description: post.excerpt,
+      siteName: SITE.name,
       url: absoluteUrl(`/blog/${post.slug}/`),
       publishedTime: post.date,
       authors: [post.author],
-      images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: post.title }],
+      tags: post.tags,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          type: "image/png",
+          alt: post.title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
-      images: [SITE.ogImage],
+      creator: SITE.twitterHandle,
+      images: [ogImage],
     },
   };
 }
@@ -48,8 +65,13 @@ function formatDate(iso: string) {
   });
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = getPostBySlug(params.slug);
+export default async function BlogPostPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
   if (!post) notFound();
 
   const articleLd = {
@@ -62,8 +84,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     url: absoluteUrl(`/blog/${post.slug}/`),
   };
 
+  const words = post.body.trim().split(/\s+/).filter(Boolean).length;
+  const readingMinutes = Math.max(1, Math.round(words / 200));
+
   return (
-    <article className="w-full px-5 py-16 sm:px-8 sm:py-20 lg:px-12 xl:px-16">
+    <article className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
@@ -71,16 +96,19 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
       <Link
         href="/blog/"
-        className="inline-flex items-center gap-1.5 text-sm text-ink-soft transition-colors hover:text-accent"
+        className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-soft transition-colors hover:text-accent"
       >
         <ArrowLeft size={14} />
         All articles
       </Link>
 
-      <header className="mt-8">
+      <header className="mt-8 border-b border-border pb-8">
         <div className="flex flex-wrap gap-2">
           {post.tags.map((t) => (
-            <span key={t} className="rounded border border-border px-2 py-1 text-[11px] text-ink-soft">
+            <span
+              key={t}
+              className="rounded border border-border bg-paper-subtle/50 px-2.5 py-0.5 font-mono text-[11px] text-ink-soft"
+            >
               {t}
             </span>
           ))}
@@ -88,16 +116,52 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         <h1 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
           {post.title}
         </h1>
-        <div className="mt-4 flex items-center gap-2 text-sm text-ink-soft">
-          <span>{post.author}</span>
-          <span>&middot;</span>
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
+        <p className="mt-4 text-base leading-relaxed text-ink-soft">
+          {post.excerpt}
+        </p>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-soft">
+            <span className="font-medium text-ink">{post.author}</span>
+            <span>&middot;</span>
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <span>&middot;</span>
+            <span>{readingMinutes} min read</span>
+          </div>
+          <ShareButton
+            title={post.title}
+            url={absoluteUrl(`/blog/${post.slug}/`)}
+            excerpt={post.excerpt}
+          />
         </div>
       </header>
 
-      <div className="mt-10">
+      {post.coverImage && (
+        <div className="mt-8 overflow-hidden rounded-xl border border-border bg-paper-raised">
+          <img
+            src={post.coverImage}
+            alt={post.coverAlt || post.title}
+            className="h-auto w-full object-cover"
+          />
+        </div>
+      )}
+
+      <div className="mt-10 rounded-xl border border-border bg-paper-raised p-6 sm:p-10">
         <MarkdownContent body={post.body} />
       </div>
+
+      <footer className="mt-10 flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-paper-raised p-6 sm:flex-row sm:items-center">
+        <div>
+          <p className="font-display text-base font-semibold">Found this useful?</p>
+          <p className="mt-1 text-sm text-ink-soft">
+            Share this article with your team or network.
+          </p>
+        </div>
+        <ShareButton
+          title={post.title}
+          url={absoluteUrl(`/blog/${post.slug}/`)}
+          excerpt={post.excerpt}
+        />
+      </footer>
     </article>
   );
 }

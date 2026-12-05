@@ -8,6 +8,8 @@ export type BlogPost = {
   date: string;
   tags: string[];
   author: string;
+  coverImage?: string;
+  coverAlt?: string;
   body: string;
 };
 

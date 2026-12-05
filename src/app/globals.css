@@ -87,8 +87,9 @@ body {
 }
 
 .prose-content {
-  max-width: 68ch;
-  line-height: 1.75;
+  max-width: 100%;
+  font-size: 1.05rem;
+  line-height: 1.8;
 }
 
 .prose-content p {
@@ -114,11 +115,36 @@ body {
 
 .prose-content code {
   font-family: var(--font-mono), ui-monospace, monospace;
-  background: var(--paper-raised);
+  background: var(--paper-subtle);
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 0.1em 0.4em;
   font-size: 0.9em;
+}
+
+.prose-content pre {
+  margin: 1.5em 0;
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--paper-subtle);
+  padding: 1rem 1.25rem;
+}
+
+.prose-content pre code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.prose-content img {
+  margin: 1.75em 0;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
 }
 
 .prose-content a {

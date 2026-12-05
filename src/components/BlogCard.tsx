@@ -7,6 +7,8 @@ type Meta = {
   excerpt: string;
   date: string;
   tags: string[];
+  coverImage?: string;
+  coverAlt?: string;
   readingMinutes: number;
 };
 
@@ -25,6 +27,15 @@ export default function BlogCard({ post }: { post: Meta }) {
       className="group flex h-full flex-col justify-between rounded-xl border border-border bg-paper-raised p-6 transition-colors hover:border-accent/55"
     >
       <div>
+        {post.coverImage && (
+          <div className="mb-4 overflow-hidden rounded-lg border border-border">
+            <img
+              src={post.coverImage}
+              alt={post.coverAlt || post.title}
+              className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+          </div>
+        )}
         <div className="flex items-center gap-2 font-mono text-xs text-ink-soft">
           <time dateTime={post.date}>{formatDate(post.date)}</time>
           <span>&middot;</span>
