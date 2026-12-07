@@ -22,7 +22,7 @@ export async function generateMetadata({
 
   const ogImage = post.coverImage
     ? absoluteUrl(post.coverImage)
-    : absoluteUrl(`/og/blog/${post.slug}.png`);
+    : absoluteUrl(SITE.ogImage);
 
   return {
     title: post.title,

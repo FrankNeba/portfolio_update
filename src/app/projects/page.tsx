@@ -14,15 +14,24 @@ export const metadata: Metadata = {
     url: absoluteUrl("/projects/"),
     title: `Projects | ${SITE.name}`,
     description:
-      "Software products, AI systems, and hardware projects by Ngwa Frank Neba.",
-    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: `Projects | ${SITE.name}` }],
+      "Software products, team engineering work, AI systems, and hardware projects by Ngwa Frank Neba.",
+    siteName: SITE.name,
+    images: [
+      {
+        url: absoluteUrl(SITE.ogImage),
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: `Projects | ${SITE.name}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `Projects | ${SITE.name}`,
     description:
-      "Software products, AI systems, and hardware projects by Ngwa Frank Neba.",
-    images: [SITE.ogImage],
+      "Software products, team engineering work, AI systems, and hardware projects by Ngwa Frank Neba.",
+    images: [absoluteUrl(SITE.ogImage)],
   },
 };
 

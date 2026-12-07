@@ -13,7 +13,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ChatbotWidget from "@/components/ChatbotWidget";
 import ScrollProgress from "@/components/ScrollProgress";
-import { SITE } from "@/lib/site";
+import { SITE, absoluteUrl } from "@/lib/site";
 import profile from "@/data/profile.json";
 import socials from "@/data/socials.json";
 
@@ -70,13 +70,21 @@ export const metadata: Metadata = {
     description: SITE.description,
     siteName: profile.name,
     locale: SITE.locale,
-    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: SITE.title }],
+    images: [
+      {
+        url: absoluteUrl(SITE.ogImage),
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: SITE.title,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE.title,
     description: SITE.description,
-    images: [SITE.ogImage],
+    images: [absoluteUrl(SITE.ogImage)],
     creator: SITE.twitterHandle,
   },
   alternates: {

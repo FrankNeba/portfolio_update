@@ -14,14 +14,23 @@ export const metadata: Metadata = {
     title: `Blog | ${SITE.name}`,
     description:
       "Engineering notes on marketplaces, education platforms, and backend architecture by Ngwa Frank Neba.",
-    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: `Blog | ${SITE.name}` }],
+    siteName: SITE.name,
+    images: [
+      {
+        url: absoluteUrl(SITE.ogImage),
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: `Blog | ${SITE.name}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `Blog | ${SITE.name}`,
     description:
       "Engineering notes on marketplaces, education platforms, and backend architecture by Ngwa Frank Neba.",
-    images: [SITE.ogImage],
+    images: [absoluteUrl(SITE.ogImage)],
   },
 };
 
