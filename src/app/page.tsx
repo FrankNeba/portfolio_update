@@ -67,6 +67,7 @@ export default async function Home() {
             <ArrowUpRight size={14} />
           </a>
         }
+        
       >
         <ExperienceTimeline items={recentExperience} />
       </Section>
