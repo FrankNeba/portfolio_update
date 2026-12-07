@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import ProjectsFilter from "@/components/ProjectsFilter";
 import Reveal from "@/components/Reveal";
-import projects from "@/data/projects.json";
+import { getAllProjects } from "@/lib/projects";
 import { SITE, absoluteUrl } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -35,7 +37,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await getAllProjects();
+
   return (
     <div className="w-full px-5 py-16 sm:px-8 sm:py-20 lg:px-12 xl:px-16">
       <Reveal>

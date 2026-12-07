@@ -8,15 +8,16 @@ import ExperienceTimeline from "@/components/ExperienceTimeline";
 import SkillsGrid from "@/components/SkillsGrid";
 import BlogCard from "@/components/BlogCard";
 import profile from "@/data/profile.json";
-import projects from "@/data/projects.json";
 import experience from "@/data/experience.json";
 import skills from "@/data/skills.json";
 import { getRecentPosts } from "@/lib/blog";
+import { getAllProjects } from "@/lib/projects";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
+  const allProjects = await getAllProjects();
+  const featuredProjects = allProjects.filter((p) => p.featured).slice(0, 3);
   const recentExperience = experience.slice(0, 11);
   const recentPosts = await getRecentPosts(3);
 
@@ -41,7 +42,7 @@ export default async function Home() {
             href="/projects/"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
           >
-            All {projects.length} projects
+            All {allProjects.length} projects
             <ArrowUpRight size={14} />
           </Link>
         }

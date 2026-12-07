@@ -16,6 +16,8 @@ export async function POST(req: Request) {
   try {
     const formData = await req.formData();
     const file = formData.get("file");
+    const folderRaw = formData.get("folder");
+    const folder = folderRaw === "projects" ? "projects" : "blog";
     if (!(file instanceof File)) {
       return NextResponse.json({ error: "No file uploaded" }, { status: 400 });
     }
@@ -41,7 +43,7 @@ export async function POST(req: Request) {
       .replace(/^-|-$/g, "")
       .slice(0, 48) || "image";
 
-    const key = `blog/uploads/${Date.now()}-${safeName}.${ext}`;
+    const key = `${folder}/uploads/${Date.now()}-${safeName}.${ext}`;
     const bytes = new Uint8Array(await file.arrayBuffer());
     const url = await uploadToS3(key, bytes, file.type);
 

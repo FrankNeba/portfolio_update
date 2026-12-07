@@ -138,6 +138,27 @@ export async function ensureSchema(): Promise<void> {
         `CREATE INDEX IF NOT EXISTS idx_blog_posts_slug ON blog_posts(slug)`,
         `CREATE INDEX IF NOT EXISTS idx_blog_posts_published ON blog_posts(published, published_at DESC)`,
         `CREATE INDEX IF NOT EXISTS idx_blog_comments_post_id ON blog_comments(post_id, created_at DESC)`,
+        `CREATE TABLE IF NOT EXISTS projects (
+          id SERIAL PRIMARY KEY,
+          slug TEXT UNIQUE NOT NULL,
+          name TEXT NOT NULL,
+          category TEXT NOT NULL DEFAULT 'Products',
+          role TEXT NOT NULL,
+          period TEXT NOT NULL,
+          status TEXT NOT NULL,
+          summary TEXT NOT NULL,
+          description TEXT,
+          image TEXT,
+          highlights TEXT[] NOT NULL DEFAULT '{}',
+          tech TEXT[] NOT NULL DEFAULT '{}',
+          featured BOOLEAN NOT NULL DEFAULT FALSE,
+          live_url TEXT,
+          github_url TEXT,
+          sort_order INTEGER NOT NULL DEFAULT 0,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )`,
+        `CREATE INDEX IF NOT EXISTS idx_projects_sort ON projects(sort_order ASC, id ASC)`,
       ];
       for (const sql of statements) {
         await db.query(sql);

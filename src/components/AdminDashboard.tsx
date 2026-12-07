@@ -11,6 +11,7 @@ import {
   Eye,
   EyeOff,
   FileText,
+  FolderKanban,
   Heart,
   ImagePlus,
   Lock,
@@ -49,6 +50,24 @@ type AdminComment = {
   postSlug: string;
 };
 
+type AdminProject = {
+  id: number;
+  slug: string;
+  name: string;
+  category: string;
+  role: string;
+  period: string;
+  status: string;
+  summary: string;
+  description?: string;
+  image?: string;
+  highlights: string[];
+  tech: string[];
+  featured: boolean;
+  sortOrder: number;
+  links?: { live?: string; github?: string };
+};
+
 type Analytics = {
   totalPosts: number;
   publishedPosts: number;
@@ -57,7 +76,7 @@ type Analytics = {
   totalComments: number;
 };
 
-type Tab = "analytics" | "posts" | "comments" | "editor";
+type Tab = "analytics" | "posts" | "projects" | "comments" | "editor" | "project-editor";
 
 function slugify(value: string): string {
   return value
@@ -89,10 +108,11 @@ export default function AdminDashboard({
     totalComments: 0,
   });
   const [posts, setPosts] = useState<AdminPost[]>([]);
+  const [projects, setProjects] = useState<AdminProject[]>([]);
   const [comments, setComments] = useState<AdminComment[]>([]);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  // Editor state
+  // Post editor state
   const [editingId, setEditingId] = useState<number | null>(null);
   const [title, setTitle] = useState("");
   const [slug, setSlug] = useState("");
@@ -109,19 +129,45 @@ export default function AdminDashboard({
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
 
+  // Project editor state
+  const [editingProjectId, setEditingProjectId] = useState<number | null>(null);
+  const [pName, setPName] = useState("");
+  const [pSlug, setPSlug] = useState("");
+  const [pCategory, setPCategory] = useState("Products");
+  const [pRole, setPRole] = useState("");
+  const [pPeriod, setPPeriod] = useState("");
+  const [pStatus, setPStatus] = useState("Active");
+  const [pSummary, setPSummary] = useState("");
+  const [pDescription, setPDescription] = useState("");
+  const [pImage, setPImage] = useState("");
+  const [pTech, setPTech] = useState("");
+  const [pHighlights, setPHighlights] = useState("");
+  const [pLiveUrl, setPLiveUrl] = useState("");
+  const [pGithubUrl, setPGithubUrl] = useState("");
+  const [pFeatured, setPFeatured] = useState(false);
+  const [pSortOrder, setPSortOrder] = useState(0);
+  const [uploadingProjectId, setUploadingProjectId] = useState<number | null>(null);
+
   async function loadDashboard() {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/posts", { cache: "no-store" });
-      if (res.status === 401) {
+      const [postsRes, projectsRes] = await Promise.all([
+        fetch("/api/admin/posts", { cache: "no-store" }),
+        fetch("/api/admin/projects", { cache: "no-store" }),
+      ]);
+      if (postsRes.status === 401 || projectsRes.status === 401) {
         setAuthenticated(false);
         return;
       }
-      if (!res.ok) throw new Error("Failed to load");
-      const data = await res.json();
+      if (!postsRes.ok) throw new Error("Failed to load");
+      const data = await postsRes.json();
       setAnalytics(data.analytics);
       setPosts(data.posts || []);
       setComments(data.comments || []);
+      if (projectsRes.ok) {
+        const pData = await projectsRes.json();
+        setProjects(pData.projects || []);
+      }
     } catch {
       setStatusMessage("Failed to load dashboard data.");
     } finally {
@@ -132,19 +178,26 @@ export default function AdminDashboard({
   useEffect(() => {
     if (!authenticated) return;
     let active = true;
-    fetch("/api/admin/posts", { cache: "no-store" })
-      .then(async (res) => {
+    Promise.all([
+      fetch("/api/admin/posts", { cache: "no-store" }),
+      fetch("/api/admin/projects", { cache: "no-store" }),
+    ])
+      .then(async ([postsRes, projectsRes]) => {
         if (!active) return;
-        if (res.status === 401) {
+        if (postsRes.status === 401 || projectsRes.status === 401) {
           setAuthenticated(false);
           return;
         }
-        if (!res.ok) throw new Error("Failed to load");
-        const data = await res.json();
+        if (!postsRes.ok) throw new Error("Failed to load");
+        const data = await postsRes.json();
         if (!active) return;
         setAnalytics(data.analytics);
         setPosts(data.posts || []);
         setComments(data.comments || []);
+        if (projectsRes.ok) {
+          const pData = await projectsRes.json();
+          if (active) setProjects(pData.projects || []);
+        }
       })
       .catch(() => {
         if (active) setStatusMessage("Failed to load dashboard data.");
@@ -323,6 +376,163 @@ export default function AdminDashboard({
     }
   }
 
+  function startNewProject() {
+    setEditingProjectId(null);
+    setPName("");
+    setPSlug("");
+    setPCategory("Products");
+    setPRole("");
+    setPPeriod("2026");
+    setPStatus("Active");
+    setPSummary("");
+    setPDescription("");
+    setPImage("");
+    setPTech("");
+    setPHighlights("");
+    setPLiveUrl("");
+    setPGithubUrl("");
+    setPFeatured(false);
+    setPSortOrder(projects.length);
+    setTab("project-editor");
+  }
+
+  function startEditProject(p: AdminProject) {
+    setEditingProjectId(p.id);
+    setPName(p.name);
+    setPSlug(p.slug);
+    setPCategory(p.category || "Products");
+    setPRole(p.role);
+    setPPeriod(p.period);
+    setPStatus(p.status);
+    setPSummary(p.summary);
+    setPDescription(p.description || "");
+    setPImage(p.image || "");
+    setPTech((p.tech || []).join(", "));
+    setPHighlights((p.highlights || []).join("\n"));
+    setPLiveUrl(p.links?.live || "");
+    setPGithubUrl(p.links?.github || "");
+    setPFeatured(Boolean(p.featured));
+    setPSortOrder(p.sortOrder || 0);
+    setTab("project-editor");
+  }
+
+  async function handleQuickProjectImageUpload(
+    project: AdminProject,
+    e: React.ChangeEvent<HTMLInputElement>
+  ) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingProjectId(project.id);
+    setStatusMessage(null);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("folder", "projects");
+      const upRes = await fetch("/api/admin/upload", { method: "POST", body: fd });
+      const upData = await upRes.json();
+      if (!upRes.ok) {
+        setStatusMessage(upData.error || "Image upload failed.");
+        return;
+      }
+      const patchRes = await fetch(`/api/admin/projects/${project.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: upData.url }),
+      });
+      if (!patchRes.ok) {
+        setStatusMessage("Uploaded to S3, but failed to save project image.");
+        return;
+      }
+      setStatusMessage(`Updated image for "${project.name}".`);
+      await loadDashboard();
+    } catch {
+      setStatusMessage("Network error while updating project image.");
+    } finally {
+      setUploadingProjectId(null);
+      e.target.value = "";
+    }
+  }
+
+  async function handleEditorProjectImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    setStatusMessage(null);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("folder", "projects");
+      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatusMessage(data.error || "Image upload failed.");
+        return;
+      }
+      setPImage(data.url);
+      setStatusMessage("Project image uploaded to Neon S3.");
+    } catch {
+      setStatusMessage("Network error during upload.");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
+    }
+  }
+
+  async function handleSaveProject(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+    setStatusMessage(null);
+    const payload = {
+      name: pName,
+      slug: pSlug || slugify(pName),
+      category: pCategory,
+      role: pRole,
+      period: pPeriod,
+      status: pStatus,
+      summary: pSummary,
+      description: pDescription,
+      image: pImage,
+      tech: pTech.split(",").map((t) => t.trim()).filter(Boolean),
+      highlights: pHighlights.split("\n").map((h) => h.trim()).filter(Boolean),
+      liveUrl: pLiveUrl,
+      githubUrl: pGithubUrl,
+      featured: pFeatured,
+      sortOrder: pSortOrder,
+    };
+    try {
+      const url = editingProjectId
+        ? `/api/admin/projects/${editingProjectId}`
+        : "/api/admin/projects";
+      const method = editingProjectId ? "PUT" : "POST";
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatusMessage(data.error || "Could not save project.");
+        return;
+      }
+      setStatusMessage(editingProjectId ? "Project updated." : "Project created.");
+      await loadDashboard();
+      setTab("projects");
+    } catch {
+      setStatusMessage("Failed to save project.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleDeleteProject(p: AdminProject) {
+    if (!confirm(`Delete project "${p.name}"?`)) return;
+    const res = await fetch(`/api/admin/projects/${p.id}`, { method: "DELETE" });
+    if (res.ok) {
+      setStatusMessage(`Deleted "${p.name}".`);
+      await loadDashboard();
+    }
+  }
+
   if (!authenticated) {
     return (
       <div className="mx-auto flex min-h-[70vh] max-w-md items-center px-5 py-16">
@@ -403,6 +613,14 @@ export default function AdminDashboard({
           </button>
           <button
             type="button"
+            onClick={startNewProject}
+            className="inline-flex items-center gap-1.5 rounded-md border border-accent/40 bg-accent-soft px-3.5 py-2 text-xs font-medium text-accent hover:bg-accent hover:text-accent-ink"
+          >
+            <Plus size={14} />
+            New Project
+          </button>
+          <button
+            type="button"
             onClick={handleLogout}
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-paper-raised px-3.5 py-2 text-xs font-medium text-ink-soft hover:text-danger"
           >
@@ -478,8 +696,10 @@ export default function AdminDashboard({
           [
             ["analytics", "Analytics", BarChart3],
             ["posts", `Posts (${posts.length})`, FileText],
+            ["projects", `Projects (${projects.length})`, FolderKanban],
             ["comments", `Comments (${comments.length})`, MessageSquare],
             ["editor", editingId ? "Edit Post" : "New Post", Edit3],
+            ["project-editor", editingProjectId ? "Edit Project" : "New Project", FolderKanban],
           ] as const
         ).map(([key, label, Icon]) => (
           <button
@@ -631,6 +851,303 @@ export default function AdminDashboard({
             </div>
           ))}
         </div>
+      )}
+
+      {/* Projects Tab */}
+      {tab === "projects" && (
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {projects.map((p) => (
+            <div
+              key={p.id}
+              className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-paper-raised p-5"
+            >
+              <div className="flex flex-col gap-4 sm:flex-row">
+                {p.image ? (
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    className="aspect-[16/9] w-full shrink-0 rounded-lg border border-border object-cover sm:h-24 sm:w-40"
+                  />
+                ) : (
+                  <div className="flex aspect-[16/9] w-full shrink-0 items-center justify-center rounded-lg border border-border bg-paper-subtle font-mono text-xs text-ink-soft sm:h-24 sm:w-40">
+                    No image
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded border border-border bg-paper-subtle/60 px-2 py-0.5 font-mono text-[10px] text-ink-soft">
+                      {p.category}
+                    </span>
+                    <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[10px] text-ink-soft">
+                      {p.status}
+                    </span>
+                    {p.featured && (
+                      <span className="rounded-full border border-accent/35 bg-accent-soft px-2 py-0.5 font-mono text-[10px] text-accent">
+                        Featured
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="mt-1.5 font-display text-base font-semibold">{p.name}</h3>
+                  <p className="mt-0.5 font-mono text-xs text-ink-soft">
+                    {p.role} &middot; {p.period}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-accent/40 bg-accent-soft px-3 py-1.5 font-mono text-xs font-medium text-accent hover:bg-accent hover:text-accent-ink">
+                  <ImagePlus size={12} />
+                  <span>
+                    {uploadingProjectId === p.id ? "Uploading..." : "Change Image"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    disabled={uploadingProjectId === p.id}
+                    onChange={(e) => handleQuickProjectImageUpload(p, e)}
+                    className="hidden"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => startEditProject(p)}
+                  className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 font-mono text-xs text-ink-soft hover:border-accent/50 hover:text-ink"
+                >
+                  <Edit3 size={12} />
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteProject(p)}
+                  className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 font-mono text-xs text-danger hover:border-danger"
+                >
+                  <Trash2 size={12} />
+                  Delete
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Project Editor Tab */}
+      {tab === "project-editor" && (
+        <form
+          onSubmit={handleSaveProject}
+          className="mt-6 rounded-xl border border-border bg-paper-raised p-6 sm:p-8"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+            <h2 className="font-display text-lg font-semibold">
+              {editingProjectId ? `Edit Project: ${pName}` : "Create New Project"}
+            </h2>
+            <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={pFeatured}
+                onChange={(e) => setPFeatured(e.target.checked)}
+                className="h-4 w-4 accent-[var(--accent)]"
+              />
+              <span>Featured on Home</span>
+            </label>
+          </div>
+
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
+            <label className="block text-sm">
+              <span className="text-ink-soft">Project Name</span>
+              <input
+                type="text"
+                required
+                value={pName}
+                onChange={(e) => {
+                  setPName(e.target.value);
+                  if (!editingProjectId) setPSlug(slugify(e.target.value));
+                }}
+                className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 outline-none focus:border-accent"
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="text-ink-soft">Slug</span>
+              <input
+                type="text"
+                required
+                value={pSlug}
+                onChange={(e) => setPSlug(e.target.value)}
+                className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 font-mono text-sm outline-none focus:border-accent"
+              />
+            </label>
+          </div>
+
+          <div className="mt-5 grid gap-5 sm:grid-cols-4">
+            <label className="block text-sm">
+              <span className="text-ink-soft">Category</span>
+              <input
+                type="text"
+                required
+                value={pCategory}
+                onChange={(e) => setPCategory(e.target.value)}
+                placeholder="Products"
+                className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 outline-none focus:border-accent"
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="text-ink-soft">Role</span>
+              <input
+                type="text"
+                required
+                value={pRole}
+                onChange={(e) => setPRole(e.target.value)}
+                className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 outline-none focus:border-accent"
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="text-ink-soft">Period</span>
+              <input
+                type="text"
+                required
+                value={pPeriod}
+                onChange={(e) => setPPeriod(e.target.value)}
+                className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 outline-none focus:border-accent"
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="text-ink-soft">Status</span>
+              <input
+                type="text"
+                required
+                value={pStatus}
+                onChange={(e) => setPStatus(e.target.value)}
+                className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 outline-none focus:border-accent"
+              />
+            </label>
+          </div>
+
+          <label className="mt-5 block text-sm">
+            <span className="text-ink-soft">Summary</span>
+            <textarea
+              required
+              rows={2}
+              value={pSummary}
+              onChange={(e) => setPSummary(e.target.value)}
+              className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 outline-none focus:border-accent"
+            />
+          </label>
+
+          <label className="mt-5 block text-sm">
+            <span className="text-ink-soft">Detailed Description</span>
+            <textarea
+              rows={3}
+              value={pDescription}
+              onChange={(e) => setPDescription(e.target.value)}
+              className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 outline-none focus:border-accent"
+            />
+          </label>
+
+          <div className="mt-5 grid gap-5 sm:grid-cols-[1fr_auto]">
+            <label className="block text-sm">
+              <span className="text-ink-soft">Project Image URL (or upload to Neon S3)</span>
+              <input
+                type="text"
+                value={pImage}
+                onChange={(e) => setPImage(e.target.value)}
+                placeholder="/api/media/projects/..."
+                className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 font-mono text-xs outline-none focus:border-accent"
+              />
+            </label>
+            <div className="flex items-end">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-border bg-paper-subtle/60 px-4 py-2.5 text-sm font-medium hover:border-accent/50">
+                <ImagePlus size={15} className="text-accent" />
+                <span>{uploading ? "Uploading..." : "Upload Image"}</span>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  onChange={handleEditorProjectImageUpload}
+                  disabled={uploading}
+                  className="hidden"
+                />
+              </label>
+            </div>
+          </div>
+
+          {pImage && (
+            <img
+              src={pImage}
+              alt={pName || "Project preview"}
+              className="mt-4 h-32 w-56 rounded-lg border border-border object-cover"
+            />
+          )}
+
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            <label className="block text-sm">
+              <span className="text-ink-soft">Tech Stack (comma-separated)</span>
+              <input
+                type="text"
+                value={pTech}
+                onChange={(e) => setPTech(e.target.value)}
+                placeholder="Next.js, Django, PostgreSQL"
+                className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 outline-none focus:border-accent"
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="text-ink-soft">Sort Order</span>
+              <input
+                type="number"
+                value={pSortOrder}
+                onChange={(e) => setPSortOrder(Number(e.target.value))}
+                className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 font-mono text-sm outline-none focus:border-accent"
+              />
+            </label>
+          </div>
+
+          <label className="mt-5 block text-sm">
+            <span className="text-ink-soft">Highlights (one per line)</span>
+            <textarea
+              rows={3}
+              value={pHighlights}
+              onChange={(e) => setPHighlights(e.target.value)}
+              className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 outline-none focus:border-accent"
+            />
+          </label>
+
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            <label className="block text-sm">
+              <span className="text-ink-soft">Live URL</span>
+              <input
+                type="url"
+                value={pLiveUrl}
+                onChange={(e) => setPLiveUrl(e.target.value)}
+                placeholder="https://..."
+                className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 font-mono text-xs outline-none focus:border-accent"
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="text-ink-soft">GitHub URL</span>
+              <input
+                type="url"
+                value={pGithubUrl}
+                onChange={(e) => setPGithubUrl(e.target.value)}
+                placeholder="https://github.com/..."
+                className="mt-1.5 w-full rounded-md border border-border bg-transparent px-3.5 py-2.5 font-mono text-xs outline-none focus:border-accent"
+              />
+            </label>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              disabled={saving}
+              className="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-60"
+            >
+              {saving ? "Saving..." : editingProjectId ? "Update Project" : "Create Project"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("projects")}
+              className="rounded-md border border-border px-4 py-2.5 text-sm text-ink-soft hover:text-ink"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
       )}
 
       {/* Comments Tab */}
