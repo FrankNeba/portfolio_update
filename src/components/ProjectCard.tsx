@@ -12,6 +12,7 @@ export type Project = {
   status: string;
   summary: string;
   description?: string;
+  image?: string;
   highlights: string[];
   tech: string[];
   featured?: boolean;
@@ -26,8 +27,19 @@ export default function ProjectCard({
   expanded?: boolean;
 }) {
   const prefersReduced = useReducedMotion();
-  const { name, category, role, period, status, summary, description, highlights, tech, links } =
-    project;
+  const {
+    name,
+    category,
+    role,
+    period,
+    status,
+    summary,
+    description,
+    image,
+    highlights,
+    tech,
+    links,
+  } = project;
   const isLive = status.toLowerCase() === "live";
 
   return (
@@ -38,10 +50,21 @@ export default function ProjectCard({
     >
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100"
+        className="absolute inset-x-0 top-0 z-10 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100"
       />
 
       <div>
+        {image && (
+          <div className="mb-5 overflow-hidden rounded-lg border border-border bg-paper-subtle/50">
+            <img
+              src={image}
+              alt={`${name} preview`}
+              loading="lazy"
+              className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+          </div>
+        )}
+
         <div className="flex items-start justify-between gap-3">
           <div>
             {category && (

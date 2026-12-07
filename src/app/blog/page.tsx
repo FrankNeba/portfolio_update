@@ -34,8 +34,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogPage() {
-  const posts = getAllPostsMeta();
+export const dynamic = "force-dynamic";
+
+export default async function BlogPage() {
+  const posts = await getAllPostsMeta();
 
   return (
     <div className="w-full px-5 py-16 sm:px-8 sm:py-20 lg:px-12 xl:px-16">

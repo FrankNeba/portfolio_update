@@ -4,12 +4,12 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import MarkdownContent from "@/components/MarkdownContent";
 import ShareButton from "@/components/ShareButton";
-import { getAllSlugs, getPostBySlug } from "@/lib/blog";
+import BlogEngagement from "@/components/BlogEngagement";
+import BlogComments from "@/components/BlogComments";
+import { getPostBySlug, getPublicComments } from "@/lib/blog";
 import { SITE, absoluteUrl } from "@/lib/site";
 
-export function generateStaticParams() {
-  return getAllSlugs().map((slug) => ({ slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -17,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlug(slug);
   if (!post) return {};
 
   const ogImage = post.coverImage
@@ -71,8 +71,10 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlug(slug);
   if (!post) notFound();
+
+  const comments = await getPublicComments(post.id);
 
   const articleLd = {
     "@context": "https://schema.org",
@@ -119,6 +121,7 @@ export default async function BlogPostPage({
         <p className="mt-4 text-base leading-relaxed text-ink-soft">
           {post.excerpt}
         </p>
+
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-soft">
             <span className="font-medium text-ink">{post.author}</span>
@@ -131,6 +134,15 @@ export default async function BlogPostPage({
             title={post.title}
             url={absoluteUrl(`/blog/${post.slug}/`)}
             excerpt={post.excerpt}
+          />
+        </div>
+
+        <div className="mt-5">
+          <BlogEngagement
+            slug={post.slug}
+            initialViews={post.views}
+            initialLikes={post.likes}
+            commentCount={comments.length}
           />
         </div>
       </header>
@@ -153,7 +165,7 @@ export default async function BlogPostPage({
         <div>
           <p className="font-display text-base font-semibold">Found this useful?</p>
           <p className="mt-1 text-sm text-ink-soft">
-            Share this article with your team or network.
+            Like, comment, or share this article with your network.
           </p>
         </div>
         <ShareButton
@@ -162,6 +174,8 @@ export default async function BlogPostPage({
           excerpt={post.excerpt}
         />
       </footer>
+
+      <BlogComments slug={post.slug} initialComments={comments} />
     </article>
   );
 }

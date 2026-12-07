@@ -13,10 +13,12 @@ import experience from "@/data/experience.json";
 import skills from "@/data/skills.json";
 import { getRecentPosts } from "@/lib/blog";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
   const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
   const recentExperience = experience.slice(0, 11);
-  const recentPosts = getRecentPosts(3);
+  const recentPosts = await getRecentPosts(3);
 
   return (
     <>

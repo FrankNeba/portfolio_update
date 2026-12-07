@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Eye, Heart } from "lucide-react";
 import profile from "@/data/profile.json";
 
 export type BlogCardMeta = {
@@ -10,6 +10,9 @@ export type BlogCardMeta = {
   tags: string[];
   coverImage?: string;
   coverAlt?: string;
+  views?: number;
+  likes?: number;
+  commentCount?: number;
   readingMinutes: number;
   previewText?: string;
 };
@@ -64,8 +67,8 @@ export default function BlogCard({ post }: { post: BlogCardMeta }) {
         </p>
       </div>
 
-      <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="mt-6 flex items-center justify-between gap-2 border-t border-border pt-4">
+        <div className="flex flex-wrap items-center gap-1.5">
           {post.tags.slice(0, 2).map((t) => (
             <span
               key={t}
@@ -75,10 +78,24 @@ export default function BlogCard({ post }: { post: BlogCardMeta }) {
             </span>
           ))}
         </div>
-        <span className="inline-flex items-center gap-1 text-sm font-medium text-accent opacity-80 transition-opacity group-hover:opacity-100">
-          Read
-          <ArrowUpRight size={13} />
-        </span>
+        <div className="flex items-center gap-3 font-mono text-[11px] text-ink-soft">
+          {typeof post.views === "number" && (
+            <span className="inline-flex items-center gap-1">
+              <Eye size={12} />
+              {post.views}
+            </span>
+          )}
+          {typeof post.likes === "number" && (
+            <span className="inline-flex items-center gap-1">
+              <Heart size={12} />
+              {post.likes}
+            </span>
+          )}
+          <span className="inline-flex items-center gap-1 font-sans text-sm font-medium text-accent opacity-80 transition-opacity group-hover:opacity-100">
+            Read
+            <ArrowUpRight size={13} />
+          </span>
+        </div>
       </div>
     </Link>
   );

@@ -13,11 +13,18 @@
       "Authored the Nebcode Practical Handbook (First Edition, 2026) for A-Level Computer Science",
       "Reached 100+ student registrations with a school ambassador and referral system"
     ],
-    "tech": ["Next.js", "Django", "TypeScript", "PostgreSQL", "Tailwind CSS"],
+    "tech": [
+      "Next.js",
+      "Django",
+      "TypeScript",
+      "PostgreSQL",
+      "Tailwind CSS"
+    ],
     "featured": true,
     "links": {
       "live": "https://nebcode.ngwafrank.com"
-    }
+    },
+    "image": "/api/media/projects/nebcode.jpg"
   },
   {
     "slug": "kash-marketplace",
@@ -33,11 +40,20 @@
       "Engineered Django 5.2.6 + DRF backend with SimpleJWT and PostgreSQL",
       "Integrated native Mobile Money flows, escrow-style withdrawals, and WhatsApp AI tooling"
     ],
-    "tech": ["React Native", "Expo", "Django", "Django REST Framework", "PostgreSQL", "Next.js", "Ollama"],
+    "tech": [
+      "React Native",
+      "Expo",
+      "Django",
+      "Django REST Framework",
+      "PostgreSQL",
+      "Next.js",
+      "Ollama"
+    ],
     "featured": true,
     "links": {
       "live": "https://kash.digetech.org"
-    }
+    },
+    "image": "/api/media/projects/kash-marketplace.png"
   },
   {
     "slug": "deligon",
@@ -53,9 +69,18 @@
       "Integrate backend APIs and ensure smooth cross-platform performance",
       "Collaborate with the engineering team on UI consistency and delivery"
     ],
-    "tech": ["React", "Next.js", "React Native", "TypeScript", "Tailwind CSS"],
+    "tech": [
+      "React",
+      "Next.js",
+      "React Native",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
     "featured": false,
-    "links": {"live": "https://deligon.com"}
+    "links": {
+      "live": "https://deligon.com"
+    },
+    "image": "/api/media/projects/deligon.png"
   },
   {
     "slug": "mentoraura",
@@ -71,9 +96,18 @@
       "Coordinate engineering workflows and GitHub milestones for a 3-engineer team",
       "Designed modular APIs, authentication flows, and scalable data models"
     ],
-    "tech": ["Express.js", "PostgreSQL", "Next.js", "TypeScript", "JWT"],
+    "tech": [
+      "Express.js",
+      "PostgreSQL",
+      "Next.js",
+      "TypeScript",
+      "JWT"
+    ],
     "featured": false,
-    "links": {"live": "https://mentoraura.com"}
+    "links": {
+      "live": "https://mentoraura.com"
+    },
+    "image": "/api/media/projects/mentoraura.jpg"
   },
   {
     "slug": "Finera-website",
@@ -88,9 +122,15 @@
       "Designed and developed the website to suite the clients requirements",
       "Implemented good SEO on the platform to make it top ranked in less than 2 months"
     ],
-    "tech": ["Next.js", "Tailwind CSS"],
+    "tech": [
+      "Next.js",
+      "Tailwind CSS"
+    ],
     "featured": true,
-    "links": {"live": "https://fineracm.com"}
+    "links": {
+      "live": "https://fineracm.com"
+    },
+    "image": "/api/media/projects/Finera-website.jpg"
   },
   {
     "slug": "dreamforge",
@@ -105,9 +145,15 @@
       "Built core application models, views, and admin workflows in Django",
       "Configured PostgreSQL storage and customized Jazzmin admin tooling"
     ],
-    "tech": ["Django", "Python", "PostgreSQL", "Jazzmin"],
+    "tech": [
+      "Django",
+      "Python",
+      "PostgreSQL",
+      "Jazzmin"
+    ],
     "featured": false,
-    "links": {}
+    "links": {},
+    "image": "/api/media/projects/dreamforge.jpg"
   },
   {
     "slug": "traffic-light-controller",
@@ -123,9 +169,16 @@
       "Implemented digital logic in VHDL (Quartus) and microcontroller firmware on Arduino Uno R3",
       "Debugged 7-segment display multiplexing and BC547 transistor switching in Proteus"
     ],
-    "tech": ["VHDL", "Quartus", "Arduino", "Proteus", "Digital Logic"],
+    "tech": [
+      "VHDL",
+      "Quartus",
+      "Arduino",
+      "Proteus",
+      "Digital Logic"
+    ],
     "featured": false,
-    "links": {}
+    "links": {},
+    "image": "/api/media/projects/traffic-light-controller.jpg"
   },
   {
     "slug": "toxicity-sentinel",
@@ -140,8 +193,15 @@
       "Trained and evaluated a Jigsaw RoBERTa model reaching 0.7956 micro F1",
       "Built end-to-end preprocessing, multi-label classification, and evaluation scripts"
     ],
-    "tech": ["Python", "PyTorch", "RoBERTa", "NLP", "Machine Learning"],
+    "tech": [
+      "Python",
+      "PyTorch",
+      "RoBERTa",
+      "NLP",
+      "Machine Learning"
+    ],
     "featured": true,
-    "links": {}
+    "links": {},
+    "image": "/api/media/projects/toxicity-sentinel.png"
   }
 ]
